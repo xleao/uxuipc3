@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnterpriseCore - Marketing Funnel</title>
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            background-color: #f9f9f9;
+        }
+        .sketch-border {
+            border: 2px solid #0b0c0c;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+            position: relative;
+        }
+        .sketch-border-thin {
+            border: 1px solid #0b0c0c;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .sketch-btn-primary {
+            border: 2px solid #0b0c0c;
+            box-shadow: 3px 3px 0px 0px rgba(0,0,0,1);
+            transition: all 0.1s;
+        }
+        .sketch-btn-primary:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px rgba(0,0,0,1);
+        }
+        .funnel-step {
+            clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 15% 100%);
+            transition: transform 0.2s ease;
+        }
+        .funnel-step:hover {
+            transform: scale(1.02);
+            cursor: pointer;
+        }
+        .sticky-note {
+            background-color: #fef9c3;
+            border: 1px solid #0b0c0c;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+            transform: rotate(-1deg);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for sketchy feel */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-left: 1px solid #0b0c0c; }
+        ::-webkit-scrollbar-thumb { background: #0b0c0c; border: 2px solid #f1f1f1; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "primary": "#0b0c0c",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#232221",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#c9c6c4",
+                        "surface-tint": "#5f5e5e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#1c1b1a",
+                        "tertiary-fixed": "#e6e2e0",
+                        "inverse-surface": "#2f3131",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-low": "#f3f3f3",
+                        "secondary": "#5e5e5e",
+                        "on-secondary-container": "#646464",
+                        "tertiary": "#0c0c0b",
+                        "secondary-fixed": "#e3e2e2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#8c8987",
+                        "on-primary-fixed-variant": "#474746",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#e3e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-dim": "#dadada",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-primary-container": "#8a8989",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#222222",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed": "#e5e2e1",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "label-sm": ["Bricolage Grotesque"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<div class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary bg-surface transition-all duration-300">
+<div class="p-6">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Internal Tools</h1>
+<p class="font-label-sm text-secondary">Admin Console</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 p-4 font-label-md text-label-md text-secondary hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container border-2 border-primary m-2 p-4 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Funnel Analytics
+                </a>
+<a class="flex items-center gap-3 p-4 font-label-md text-label-md text-secondary hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+                    Tickets
+                </a>
+<a class="flex items-center gap-3 p-4 font-label-md text-label-md text-secondary hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Users
+                </a>
+<a class="flex items-center gap-3 p-4 font-label-md text-label-md text-secondary hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+                    Purchases
+                </a>
+<a class="flex items-center gap-3 p-4 font-label-md text-label-md text-secondary hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined">view_kanban</span>
+                    Projects
+                </a>
+</nav>
+<div class="p-4 mt-auto border-t-2 border-primary">
+<a class="flex items-center gap-3 p-4 font-label-md text-label-md text-secondary hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Log Out
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="w-full h-16 border-b-2 border-primary bg-surface flex justify-between items-center px-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-10">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</span>
+<span class="text-secondary opacity-50">/</span>
+<span class="font-label-md text-label-md">Embudo de Clientes</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center sketch-border-thin px-3 py-1 bg-surface-container-low">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-48" placeholder="Buscar prospectos..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container p-2 rounded transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container p-2 rounded transition-colors">help</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container p-2 rounded transition-colors">settings</span>
+<div class="w-8 h-8 sketch-border-thin overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcQ4NfvYPfPQYIKCDIXzWAdBiSASW5geXj9I__m9DI_AhyNyYqnkyyJgezbfJ3V5Nqtaz3Wp1RCPGdsS4uGvVKUq8NyCyKxiZCugovrZ0VPb8ZGI0dMf8EaWa9taleSypR5mLBrlT2LfTYzhLE_FAqELYmtxyO-jtYIjrKIYyYFYn_jpqt2_kLtprfMP5b8kuj3S56XhiKWVuEkUbiZ4cFlOzgu4XsLD9QNKHskIrHx0o4pdFeibnSmH_2areYVMTIPAomrqoq-s8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<!-- Filters and Actions Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex flex-wrap gap-3">
+<select class="sketch-border-thin bg-surface px-4 py-2 font-label-md outline-none focus:ring-2 focus:ring-primary">
+<option>Mes Actual</option>
+<option>Semana</option>
+<option>Trimestre</option>
+</select>
+<select class="sketch-border-thin bg-surface px-4 py-2 font-label-md outline-none focus:ring-2 focus:ring-primary">
+<option>Todos los Vendedores</option>
+<option>Pato (Ventas)</option>
+<option>Cinthia (Marketing)</option>
+</select>
+<select class="sketch-border-thin bg-surface px-4 py-2 font-label-md outline-none focus:ring-2 focus:ring-primary">
+<option>Todas las fuentes</option>
+<option>Referido</option>
+<option>Web</option>
+<option>Evento</option>
+</select>
+</div>
+<button class="sketch-btn-primary bg-primary text-on-primary px-6 py-2 font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Exportar reporte
+                    </button>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="sketch-border bg-surface p-6 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-secondary">Total de Leads</span>
+<span class="text-green-600 flex items-center gap-1 font-label-sm">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                12%
+                            </span>
+</div>
+<div class="font-headline-lg text-headline-lg">1,284</div>
+<p class="font-label-sm text-secondary mt-2">vs. 1,146 mes anterior</p>
+</div>
+<div class="sketch-border bg-surface p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-secondary">Tasa de Conversión Global</span>
+<span class="text-red-600 flex items-center gap-1 font-label-sm">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+                                2%
+                            </span>
+</div>
+<div class="font-headline-lg text-headline-lg">8.4%</div>
+<p class="font-label-sm text-secondary mt-2">vs. 10.6% mes anterior</p>
+</div>
+<div class="sketch-border bg-surface p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-secondary">Ticket Promedio</span>
+<span class="text-green-600 flex items-center gap-1 font-label-sm">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                5%
+                            </span>
+</div>
+<div class="font-headline-lg text-headline-lg">$2,450.00</div>
+<p class="font-label-sm text-secondary mt-2">vs. $2,330.00 mes anterior</p>
+</div>
+</div>
+<!-- Main Funnel View & Lead List -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Interactive Funnel -->
+<div class="xl:col-span-7 flex flex-col space-y-4">
+<div class="sketch-border bg-surface p-8 relative overflow-hidden">
+<div class="flex flex-col items-center gap-1">
+<!-- Stage 1: Prospecto -->
+<div class="w-full max-w-md bg-secondary-container h-20 funnel-step flex items-center justify-center sketch-border-thin mb-1" onclick="selectStage('Prospecto')">
+<div class="text-center">
+<p class="font-label-md font-bold">Prospecto</p>
+<p class="font-label-sm">540 leads</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-secondary h-6">
+<span class="material-symbols-outlined text-[14px]">keyboard_double_arrow_down</span>
+<span class="text-label-sm">45% conv.</span>
+</div>
+<!-- Stage 2: Contactado -->
+<div class="w-[85%] max-w-[380px] bg-secondary-container h-20 funnel-step flex items-center justify-center sketch-border-thin mb-1" onclick="selectStage('Contactado')">
+<div class="text-center">
+<p class="font-label-md font-bold">Contactado</p>
+<p class="font-label-sm">243 leads</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-secondary h-6">
+<span class="material-symbols-outlined text-[14px]">keyboard_double_arrow_down</span>
+<span class="text-label-sm">32% conv.</span>
+</div>
+<!-- Stage 3: Propuesta enviada -->
+<div class="w-[70%] max-w-[310px] bg-secondary-container h-20 funnel-step flex items-center justify-center sketch-border-thin mb-1" onclick="selectStage('Propuesta')">
+<div class="text-center">
+<p class="font-label-md font-bold text-[13px]">Propuesta enviada</p>
+<p class="font-label-sm">78 leads</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-secondary h-6">
+<span class="material-symbols-outlined text-[14px]">keyboard_double_arrow_down</span>
+<span class="text-label-sm">20% conv.</span>
+</div>
+<!-- Stage 4: Negociación -->
+<div class="w-[55%] max-w-[245px] bg-secondary-container h-20 funnel-step flex items-center justify-center sketch-border-thin mb-1" onclick="selectStage('Negociación')">
+<div class="text-center">
+<p class="font-label-md font-bold">Negociación</p>
+<p class="font-label-sm">16 leads</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-secondary h-6">
+<span class="material-symbols-outlined text-[14px]">keyboard_double_arrow_down</span>
+<span class="text-label-sm">62% conv.</span>
+</div>
+<!-- Stage 5: Cerrado -->
+<div class="w-[40%] max-w-[180px] bg-primary-container text-on-primary-container h-20 funnel-step flex items-center justify-center sketch-border-thin" onclick="selectStage('Cerrado')">
+<div class="text-center">
+<p class="font-label-md font-bold">Cerrado</p>
+<p class="font-label-sm text-primary-fixed-dim">10 deals</p>
+</div>
+</div>
+</div>
+<!-- Annotation sticky note -->
+<div class="absolute top-4 right-4 p-4 w-40 sticky-note">
+<p class="text-label-sm font-medium">💡 Haz clic en cualquier etapa para filtrar la lista de abajo.</p>
+</div>
+</div>
+<!-- Lead List (Conditional UI) -->
+<div class="sketch-border bg-surface overflow-hidden">
+<div class="bg-surface-container p-4 border-b-2 border-primary flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md" id="stage-title">Detalle: Todos los Leads</h3>
+<span class="font-label-sm text-secondary">882 total</span>
+</div>
+<div class="max-h-[300px] overflow-y-auto">
+<table class="w-full text-left font-label-md">
+<thead class="bg-surface-container-low border-b-2 border-primary sticky top-0">
+<tr>
+<th class="p-4 border-r-2 border-primary">Cliente</th>
+<th class="p-4 border-r-2 border-primary">Fuente</th>
+<th class="p-4 border-r-2 border-primary">Valor Est.</th>
+<th class="p-4">Acción</th>
+</tr>
+</thead>
+<tbody id="lead-table-body">
+<tr class="border-b border-primary-fixed hover:bg-surface-container-low cursor-pointer transition-colors" onclick="openLeadPanel('Inversiones Globales S.A.')">
+<td class="p-4 font-bold border-r border-primary-fixed">Inversiones Globales S.A.</td>
+<td class="p-4 border-r border-primary-fixed">Web</td>
+<td class="p-4 border-r border-primary-fixed">$12,000</td>
+<td class="p-4"><span class="material-symbols-outlined text-primary">visibility</span></td>
+</tr>
+<tr class="border-b border-primary-fixed hover:bg-surface-container-low cursor-pointer transition-colors" onclick="openLeadPanel('Distribuidora Norte')">
+<td class="p-4 font-bold border-r border-primary-fixed">Distribuidora Norte</td>
+<td class="p-4 border-r border-primary-fixed">Evento</td>
+<td class="p-4 border-r border-primary-fixed">$4,500</td>
+<td class="p-4"><span class="material-symbols-outlined text-primary">visibility</span></td>
+</tr>
+<tr class="border-b border-primary-fixed hover:bg-surface-container-low cursor-pointer transition-colors" onclick="openLeadPanel('Tech Solutions')">
+<td class="p-4 font-bold border-r border-primary-fixed">Tech Solutions</td>
+<td class="p-4 border-r border-primary-fixed">Referido</td>
+<td class="p-4 border-r border-primary-fixed">$25,000</td>
+<td class="p-4"><span class="material-symbols-outlined text-primary">visibility</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Side Panel: Lead Detail -->
+<div class="xl:col-span-5 h-fit" id="lead-detail-panel">
+<div class="sketch-border bg-surface p-6 space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1" id="panel-lead-name">Inversiones Globales S.A.</h3>
+<span class="bg-primary-container text-primary-fixed-dim px-3 py-1 text-label-sm font-bold sketch-border-thin">Etapa: Negociación</span>
+</div>
+<button class="p-2 hover:bg-surface-container rounded" onclick="closePanel()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low sketch-border-thin">
+<p class="font-label-sm text-secondary">Contacto Principal</p>
+<p class="font-body-md font-bold">Roberto Méndez</p>
+</div>
+<div class="p-3 bg-surface-container-low sketch-border-thin">
+<p class="font-label-sm text-secondary">Fecha de Ingreso</p>
+<p class="font-body-md font-bold">12/10/2023</p>
+</div>
+</div>
+<div>
+<h4 class="font-label-md font-bold mb-3 border-b-2 border-primary pb-1">Historial de Contacto</h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]">call</span>
+</div>
+<div>
+<p class="font-label-sm font-bold">Llamada de seguimiento</p>
+<p class="font-label-sm text-secondary">Ayer a las 14:00 - Por Pato (Ventas)</p>
+<p class="text-label-sm mt-1 italic">"Solicitaron una revisión del presupuesto de licencias."</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+</div>
+<div>
+<p class="font-label-sm font-bold">Propuesta enviada</p>
+<p class="font-label-sm text-secondary">05/11/2023 - Sistema automático</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary p-4 text-on-primary sketch-border-thin">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined">flag</span>
+<h4 class="font-label-md font-bold">Siguiente Acción</h4>
+</div>
+<p class="text-label-sm mb-4">Enviar borrador de contrato final para firma antes del viernes.</p>
+<button class="w-full bg-surface text-primary font-label-md py-2 border-2 border-primary shadow-[2px_2px_0px_0px_white]">
+                                    Completar Tarea
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        function selectStage(stageName) {
+            document.getElementById('stage-title').innerText = 'Detalle: Stage ' + stageName;
+            // Simulated table update
+            const leads = [
+                { name: stageName + " Lead A", source: "Web", value: "$1,000" },
+                { name: stageName + " Lead B", source: "Referido", value: "$5,500" },
+                { name: stageName + " Lead C", source: "Evento", value: "$3,200" }
+            ];
+            
+            let html = '';
+            leads.forEach(l => {
+                html += `
+                    <tr class="border-b border-primary-fixed hover:bg-surface-container-low cursor-pointer transition-colors" onclick="openLeadPanel('${l.name}')">
+                        <td class="p-4 font-bold border-r border-primary-fixed">${l.name}</td>
+                        <td class="p-4 border-r border-primary-fixed">${l.source}</td>
+                        <td class="p-4 border-r border-primary-fixed">${l.value}</td>
+                        <td class="p-4"><span class="material-symbols-outlined text-primary">visibility</span></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('lead-table-body').innerHTML = html;
+        }
+
+        function openLeadPanel(leadName) {
+            const panel = document.getElementById('lead-detail-panel');
+            document.getElementById('panel-lead-name').innerText = leadName;
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closePanel() {
+            document.getElementById('lead-detail-panel').classList.add('hidden');
+        }
+
+        // Initialize with hidden panel if needed or desktop visibility
+        // document.getElementById('lead-detail-panel').classList.add('hidden');
+    </script>
+</body></html>

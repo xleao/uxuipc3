@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>EnterpriseCore - Iniciar Sesión</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <style>
+        .sketch-border-sm {
+            border: 1.5px solid #0b0c0c;
+            border-radius: 4px;
+            box-shadow: 2px 2px 0px 0px #0b0c0c;
+        }
+        .sketch-border-md {
+            border: 2px solid #0b0c0c;
+            border-radius: 4px;
+            box-shadow: 4px 4px 0px 0px #0b0c0c;
+        }
+        .sketch-border-lg {
+            border: 3px solid #0b0c0c;
+            border-radius: 6px;
+            box-shadow: 6px 6px 0px 0px #0b0c0c;
+        }
+        .wobbly-line {
+            border-bottom: 2px solid #0b0c0c;
+            transform: rotate(-0.5deg);
+        }
+        .diagonal-hash {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 11px);
+        }
+        .btn-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0b0c0c;
+        }
+        .btn-press-lg:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #0b0c0c;
+        }
+        .sticky-note {
+            background-color: #fef9c3;
+            border: 1px solid #0b0c0c;
+            box-shadow: 3px 3px 0px 0px rgba(0,0,0,0.1);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "primary": "#0b0c0c",
+                        "background": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "surface-container": "#eeeeee",
+                        "secondary": "#5e5e5e",
+                        "surface": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#222222",
+                        "on-primary-container": "#8a8989",
+                        "secondary-container": "#e3e2e2",
+                        "on-secondary-container": "#646464"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col justify-between diagonal-hash">
+
+    <!-- Header bar -->
+    <header
+        class="bg-surface w-full h-16 border-b-2 border-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-6 md:px-12 sticky top-0 z-50">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary text-3xl font-bold">domain</span>
+            <h1 class="font-headline-md text-2xl font-bold text-primary">EnterpriseCore</h1>
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+            <span
+                class="bg-[#fef9c3] px-3 py-1 sketch-border-sm text-xs font-bold uppercase tracking-wider rotate-1">Consola
+                de Control v2.5</span>
+        </div>
+    </header>
+
+    <!-- Main login container -->
+    <main
+        class="flex-1 flex flex-col lg:flex-row items-center justify-center p-6 md:p-12 gap-8 max-w-7xl mx-auto w-full">
+
+        <!-- Left: Branding & Info -->
+        <div class="lg:w-1/2 space-y-6 text-left">
+            <div class="sticky-note p-6 rotate-[-1deg] inline-block max-w-md">
+                <h2 class="font-headline-lg text-2xl font-bold text-primary mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">waving_hand</span> ¡Bienvenido al Núcleo!
+                </h2>
+                <p class="text-secondary text-sm leading-relaxed">
+                    EnterpriseCore conecta todos los procesos de tu compañía en una consola unificada. Inicia sesión con
+                    tu rol asignado para operar las herramientas.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-headline-md text-xl font-bold text-primary">Beneficios de la Unificación:</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3">
+                        <span
+                            class="material-symbols-outlined bg-primary text-white rounded-full p-0.5 text-sm">check</span>
+                        <span class="font-label-md text-secondary">Control de accesos estricto por perfiles de
+                            usuario.</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span
+                            class="material-symbols-outlined bg-primary text-white rounded-full p-0.5 text-sm">check</span>
+                        <span class="font-label-md text-secondary">Descargas instantáneas de Vouchers digitales
+                            (PDF).</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span
+                            class="material-symbols-outlined bg-primary text-white rounded-full p-0.5 text-sm">check</span>
+                        <span class="font-label-md text-secondary">Eliminación de la burocracia en firmas y reportes
+                            manuales.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Hint sticky note -->
+            <div class="bg-primary text-on-primary p-4 sketch-border-sm flex items-center gap-3 max-w-sm rotate-1">
+                <span class="material-symbols-outlined text-yellow-300 text-3xl">info</span>
+                <p class="text-xs">
+                    <strong class="block underline">NOTA PARA EVALUACIÓN:</strong>
+                    Usa las credenciales o haz un solo clic en el panel de la derecha para simular la experiencia
+                    completa de cada rol.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right: Login Form & Quick Roles -->
+        <div class="lg:w-1/2 w-full flex flex-col gap-6">
+
+            <!-- Standard Form Card -->
+            <div class="sketch-border-lg p-8 bg-white space-y-6 relative">
+                <div
+                    class="absolute -top-4 right-4 bg-[#fef9c3] border-2 border-primary px-3 py-1 font-bold text-xs rotate-2">
+                    ACCESO SEGURO
+                </div>
+
+                <h2 class="font-headline-lg text-2xl font-bold border-b-2 border-primary pb-2 inline-block">Iniciar
+                    Sesión</h2>
+
+                <div id="error-message"
+                    class="hidden sketch-border-sm bg-error-container text-on-error-container p-3 flex items-center gap-2 text-sm">
+                    <span class="material-symbols-outlined text-error">error</span>
+                    <span id="error-text">Credenciales inválidas. Inténtalo de nuevo.</span>
+                </div>
+
+                <form id="login-form" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="font-label-md block text-sm font-bold">Correo Electrónico</label>
+                        <input id="email-input"
+                            class="w-full sketch-border-sm p-3 bg-surface text-primary focus:ring-0 focus:border-primary font-body-md"
+                            placeholder="ejemplo@enterprise.com" type="email" required>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-md block text-sm font-bold">Contraseña</label>
+                        <input id="password-input"
+                            class="w-full sketch-border-sm p-3 bg-surface text-primary focus:ring-0 focus:border-primary font-body-md"
+                            placeholder="••••••••" type="password" required>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 bg-primary text-white font-headline-md font-bold uppercase tracking-widest sketch-border-md btn-press-lg hover:bg-opacity-90 transition-all flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">key</span>
+                        Ingresar a la Consola
+                    </button>
+                </form>
+            </div>
+
+            <!-- Quick Access Roles Panel -->
+            <div class="sketch-border-md p-6 bg-surface-container space-y-4">
+                <h3 class="font-headline-md text-lg font-bold text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined">group_work</span>
+                    Acceso Rápido por Roles (Un Solo Clic)
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+
+                    <!-- Admin Button -->
+                    <button onclick="quickLogin('admin')"
+                        class="sketch-border-sm bg-white p-3 flex flex-col items-center justify-center gap-1 btn-press text-center hover:bg-[#fef9c3] transition-colors">
+                        <span class="material-symbols-outlined text-primary text-2xl">admin_panel_settings</span>
+                        <span class="font-bold text-xs block">Administrador</span>
+                        <span class="text-[10px] text-secondary">Control total</span>
+                    </button>
+
+                    <!-- Client Button -->
+                    <button onclick="quickLogin('cliente')"
+                        class="sketch-border-sm bg-white p-3 flex flex-col items-center justify-center gap-1 btn-press text-center hover:bg-[#fef9c3] transition-colors">
+                        <span class="material-symbols-outlined text-primary text-2xl">storefront</span>
+                        <span class="font-bold text-xs block">Cliente</span>
+                        <span class="text-[10px] text-secondary">Vouchers y Pagos</span>
+                    </button>
+
+                    <!-- Employee Button -->
+                    <button onclick="quickLogin('empleado')"
+                        class="sketch-border-sm bg-white p-3 flex flex-col items-center justify-center gap-1 btn-press text-center hover:bg-[#fef9c3] transition-colors">
+                        <span class="material-symbols-outlined text-primary text-2xl">badge</span>
+                        <span class="font-bold text-xs block">Empleado</span>
+                        <span class="text-[10px] text-secondary">Vacaciones y HR</span>
+                    </button>
+
+                    <!-- Sales Button -->
+                    <button onclick="quickLogin('ventas')"
+                        class="sketch-border-sm bg-white p-3 flex flex-col items-center justify-center gap-1 btn-press text-center hover:bg-[#fef9c3] transition-colors">
+                        <span class="material-symbols-outlined text-primary text-2xl">point_of_sale</span>
+                        <span class="font-bold text-xs block">Vendedor</span>
+                        <span class="text-[10px] text-secondary">Alta de Clientes</span>
+                    </button>
+
+                    <!-- Marketing Button -->
+                    <button onclick="quickLogin('marketing')"
+                        class="sketch-border-sm bg-white p-3 flex flex-col items-center justify-center gap-1 btn-press text-center hover:bg-[#fef9c3] transition-colors">
+                        <span class="material-symbols-outlined text-primary text-2xl">ads_click</span>
+                        <span class="font-bold text-xs block">Marketing</span>
+                        <span class="text-[10px] text-secondary">Funnel Analítico</span>
+                    </button>
+
+                    <!-- Developer/Project Mgr Button -->
+                    <button onclick="quickLogin('dev')"
+                        class="sketch-border-sm bg-white p-3 flex flex-col items-center justify-center gap-1 btn-press text-center hover:bg-[#fef9c3] transition-colors">
+                        <span class="material-symbols-outlined text-primary text-2xl">code</span>
+                        <span class="font-bold text-xs block">Developer</span>
+                        <span class="text-[10px] text-secondary">Proyectos y Tickets</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t-2 border-primary py-4 px-6 text-center text-xs text-secondary mt-8">
+        <p>© 2026 EnterpriseCore Inc. • Diseñado con Neobrutalismo e Interacción Micro-Sensible • Todos los derechos
+            reservados.</p>
+    </footer>
+
+    <!-- Role Configuration & Auth JavaScript -->
+    <script>
+        // Accounts Database
+        const ACCOUNTS = {
+            "admin@enterprise.com": {
+                password: "admin123",
+                role: "admin",
+                name: "Don Alejandro",
+                company: "EnterpriseCore Inc.",
+                ruc: "20987654321",
+                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBksQbLYzzBFFRzqlkdAOten8I9P6gToiw232s007A9zzQDN4c0mSmdTNUh4JVZRLfijdJQyZPHeoLOIu-wdIlpQ4yu7BfWcBBum9Z_mCFeGINAVsrmmoHkptTl4y2SAF7TbvthlN1SynSstrDyg7ynYsbDQRDkwuYap_jYSbL6GgEwW3Ec2zgc7BiJLFwA-XduDnsiq0a5U5CydwhMW5PC-4UnQ0l06xF1X0XHxOx7-fYi5N5I_Ced9xGiMuMUSm714RYG-R56TB4",
+                landing: "vista1.html"
+            },
+            "cliente@importadora.com": {
+                password: "client123",
+                role: "cliente",
+                name: "Importadora del Callao S.A.",
+                company: "Importadora del Callao S.A.",
+                ruc: "20123456789",
+                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDMByxWTAy9jA3QW53Vpk3kbbdAg0e_PZBi44fV8d049aSShVG51XS8HVO9K3eDKQQiTi8c4VI5aq04WYcPvZegpwc-EjA17N70PwAG0w9KMCz0CcpBsYcPSeLLxDcn8EksiHfuYLQ5tEZ6WoxptrTK8HunrxhM3FPfOnqnQFx9A0EjOtgmZD8fk0m6vfHSVMLTXKfywCQW_DixoP-Lg08VFP3wig6RIuGcaxTvkv1bSI9ZQtPRqL-c7zkZ2a8K5TrNu5Ap7xoQObM",
+                landing: "vista 6.html"
+            },
+            "empleado@enterprise.com": {
+                password: "emp123",
+                role: "empleado",
+                name: "Ana Martínez",
+                company: "EnterpriseCore Inc.",
+                ruc: "20987654321",
+                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDX78GmbYR3nD5_DcvtBpX1PsrqEoWbUY0J4vxyq9LTSW1VJSNrlLvsPF7TzgDiKys5bMHXp2JajxWyg8mAvzliVn0K4NAVa7ETER77JpqAVHY2A-HORpREC5UtL45UxXqUzSwpiXQ4lzcu5d7NQF15t_33fJhg-Vs1tYCKFYXjSPxHzT84QoXl-u16ptuaBHrpcuOR58V5QKWJqsLH1j-CeU3gXjB29qs-nhPoVzayifolnkTwkJ4RFvQYgJa5wZ0I078LpSC02sg",
+                landing: "vista 8.html"
+            },
+            "ventas@enterprise.com": {
+                password: "sales123",
+                role: "ventas",
+                name: "Patricio Ventas",
+                company: "EnterpriseCore Inc.",
+                ruc: "20987654321",
+                avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=256",
+                landing: "vista 9.html"
+            },
+            "marketing@enterprise.com": {
+                password: "mkt123",
+                role: "marketing",
+                name: "Clara Mkt",
+                company: "EnterpriseCore Inc.",
+                ruc: "20987654321",
+                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=256",
+                landing: "vista 10.html"
+            },
+            "developer@enterprise.com": {
+                password: "dev123",
+                role: "dev",
+                name: "Beto Dev",
+                company: "EnterpriseCore Inc.",
+                ruc: "20987654321",
+                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=256",
+                landing: "vista 5.html"
+            }
+        };
+
+        // Form submission handler
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email-input').value.trim();
+            const password = document.getElementById('password-input').value;
+            const errDiv = document.getElementById('error-message');
+
+            if (ACCOUNTS[email] && ACCOUNTS[email].password === password) {
+                errDiv.classList.add('hidden');
+                doLogin(email, ACCOUNTS[email]);
+            } else {
+                errDiv.classList.remove('hidden');
+            }
+        });
+
+        // Quick login simulation
+        function quickLogin(role) {
+            let email = "";
+            if (role === 'admin') email = "admin@enterprise.com";
+            else if (role === 'cliente') email = "cliente@importadora.com";
+            else if (role === 'empleado') email = "empleado@enterprise.com";
+            else if (role === 'ventas') email = "ventas@enterprise.com";
+            else if (role === 'marketing') email = "marketing@enterprise.com";
+            else if (role === 'dev') email = "developer@enterprise.com";
+
+            if (email && ACCOUNTS[email]) {
+                doLogin(email, ACCOUNTS[email]);
+            }
+        }
+
+        // Shared Login Logic
+        function doLogin(email, account) {
+            const sessionData = {
+                email: email,
+                role: account.role,
+                name: account.name,
+                company: account.company,
+                ruc: account.ruc,
+                avatar: account.avatar,
+                loggedInAt: new Date().toISOString()
+            };
+            localStorage.setItem('enterpriseCore_session', JSON.stringify(sessionData));
+
+            // Highlight button feedback and redirect
+            setTimeout(() => {
+                window.location.href = account.landing;
+            }, 150);
+        }
+
+        // Clean any residual session on loading login page
+        localStorage.removeItem('enterpriseCore_session');
+    </script>
+</body>
+
+</html>

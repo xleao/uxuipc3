@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnterpriseCore - Sistema de Tickets</title>
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "inverse-surface": "#2f3131",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#232221",
+                    "outline": "#747878",
+                    "on-surface": "#1a1c1c",
+                    "on-primary-fixed-variant": "#474746",
+                    "on-primary-container": "#8a8989",
+                    "surface-dim": "#dadada",
+                    "on-secondary-fixed-variant": "#464747",
+                    "surface-tint": "#5f5e5e",
+                    "primary-container": "#222222",
+                    "on-tertiary-fixed-variant": "#484645",
+                    "on-tertiary-fixed": "#1c1b1a",
+                    "on-primary-fixed": "#1b1c1c",
+                    "surface-container-high": "#e8e8e8",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-bright": "#f9f9f9",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-container": "#8c8987",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#e3e2e2",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary": "#0c0c0b",
+                    "on-background": "#1a1c1c",
+                    "primary": "#0b0c0c",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "surface-variant": "#e2e2e2",
+                    "secondary-container": "#e3e2e2",
+                    "on-secondary-container": "#646464",
+                    "secondary": "#5e5e5e",
+                    "on-surface-variant": "#444748",
+                    "tertiary-fixed": "#e6e2e0",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#e5e2e1",
+                    "background": "#f9f9f9",
+                    "tertiary-fixed-dim": "#c9c6c4",
+                    "surface": "#f9f9f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Bricolage Grotesque"],
+                    "headline-lg": ["Bricolage Grotesque"],
+                    "body-lg": ["Bricolage Grotesque"],
+                    "headline-lg-mobile": ["Bricolage Grotesque"],
+                    "body-md": ["Bricolage Grotesque"],
+                    "label-sm": ["Bricolage Grotesque"],
+                    "label-md": ["Bricolage Grotesque"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Sketchy effect */
+        .sketch-border-sm {
+            border: 2px solid #0b0c0c;
+            border-radius: 4px 8px 3px 6px;
+        }
+        .sketch-border-lg {
+            border: 3px solid #0b0c0c;
+            border-radius: 6px 12px 5px 10px;
+        }
+        .sketch-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .sketch-fill {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0,0,0,0.05) 5px, rgba(0,0,0,0.05) 10px);
+        }
+        .modal-overlay {
+            background: repeating-linear-gradient(45deg, rgba(0,0,0,0.1), rgba(0,0,0,0.1) 10px, rgba(0,0,0,0.15) 10px, rgba(0,0,0,0.15) 20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full border-r-2 border-primary bg-surface w-64">
+<div class="p-margin-desktop space-y-2">
+<h1 class="font-headline-md text-headline-md text-primary">Herramientas Internas</h1>
+<p class="font-label-md text-label-md text-secondary">Consola de Administración</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Tickets (Active) -->
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container border-2 border-primary m-2 p-4 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<!-- Users -->
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Usuarios</span>
+</a>
+<!-- Purchases -->
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Compras</span>
+</a>
+<!-- Projects -->
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="view_kanban">view_kanban</span>
+<span class="font-label-md text-label-md">Proyectos</span>
+</a>
+</nav>
+<div class="p-4 border-t-2 border-primary mt-auto">
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-background h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-margin-desktop w-full h-16 border-b-2 border-primary bg-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-10">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="relative hidden sm:block">
+<input class="sketch-border-sm bg-surface-container px-4 py-1 font-label-md focus:outline-none" placeholder="Buscar tickets..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-primary" data-icon="search">search</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container transition-colors p-1" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container transition-colors p-1" data-icon="help">help</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container transition-colors p-1" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full border-2 border-primary overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhod23ibuMj2hoHOrvl7Y7FQ-n1caTrWz18-AygpL2nDNOBM7mvrqejPO69_oxjIP6jggbdiLwylO7N0XgMCct7GsSrVnihcLp1TQ7x5Sd0_sv8LyUEmzp_lX7tBYcIxSHhKT311B43QOqEBovqgQ8-ONuTiplYSQpOs9tLyT1jzuxrLHmGlafxqrpWvaIhemYM5qvY78GXcSX3nkRUIpNAmSmB1z8aQww_MOSbrL1JXmULLDacXEPSycYeCkmk4WmUZ284vCxMYU"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Body Scroll Area -->
+<section class="flex-1 overflow-auto p-gutter lg:p-margin-desktop space-y-gutter">
+<!-- Page Header & Action -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Gestión de Tickets</h2>
+<p class="text-secondary font-body-md">Cola del sistema de soporte unificado.</p>
+</div>
+<button class="sketch-border-lg sketch-shadow bg-primary text-on-primary px-6 py-2 flex items-center gap-2 hover:translate-y-[-2px] transition-transform active:translate-y-[2px] active:shadow-none" onclick="openModal()">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-label-md text-label-md">CREAR TICKET MANUAL</span>
+</button>
+</div>
+<!-- Sticky Note / Annotation -->
+<div class="w-64 bg-yellow-100 sketch-border-sm p-4 rotate-1 relative shadow-md">
+<div class="font-label-sm uppercase text-secondary mb-1">Nota de Dev</div>
+<p class="font-label-md italic">Asegurar que los indicadores rojos de SLA parpadeen si han expirado &gt; 24h.</p>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-yellow-200" style="clip-path: polygon(100% 0, 0 100%, 100% 100%);"></div>
+</div>
+<!-- Filters Bar -->
+<div class="sketch-border-sm bg-surface p-4 flex flex-wrap gap-gutter items-center">
+<div class="flex items-center gap-2">
+<span class="font-label-md">Estado:</span>
+<select class="bg-surface-container border-2 border-primary px-2 py-1 font-label-md">
+<option>Todos los Estados</option>
+<option>Abierto</option>
+<option>En Curso</option>
+<option>Resuelto</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md">Responsable:</span>
+<select class="bg-surface-container border-2 border-primary px-2 py-1 font-label-md">
+<option>Sin Asignar</option>
+<option>Agente Alpha</option>
+<option>Agente Beta</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md">Canal:</span>
+<select class="bg-surface-container border-2 border-primary px-2 py-1 font-label-md">
+<option>Todos los Canales</option>
+<option>Email</option>
+<option>Chat</option>
+<option>Teléfono</option>
+</select>
+</div>
+<div class="ml-auto text-secondary font-label-sm italic">
+                    Mostrando 14 tickets abiertos
+                </div>
+</div>
+<!-- Ticket List Table -->
+<div class="sketch-border-lg bg-surface overflow-hidden sketch-shadow">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b-2 border-primary">
+<th class="p-4 font-label-md">ID</th>
+<th class="p-4 font-label-md">Cliente</th>
+<th class="p-4 font-label-md">Canal</th>
+<th class="p-4 font-label-md">Estado</th>
+<th class="p-4 font-label-md">Responsable</th>
+<th class="p-4 font-label-md">Tiempo Transcurrido</th>
+<th class="p-4 font-label-md">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y-2 divide-primary">
+<tr class="hover:bg-surface-container-low cursor-pointer" onclick="openDetail()">
+<td class="p-4 font-label-md">#TCK-982</td>
+<td class="p-4">
+<div class="font-label-md">John Doe</div>
+<div class="text-[10px] text-secondary">john@company.com</div>
+</td>
+<td class="p-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+<span class="font-label-sm">Email</span>
+</td>
+<td class="p-4">
+<span class="bg-yellow-200 border-2 border-primary px-2 py-0.5 font-label-sm rounded-full">ABIERTO</span>
+</td>
+<td class="p-4 font-label-md">Agente Alpha</td>
+<td class="p-4 font-label-md text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-base" data-icon="warning">warning</span>
+                                48h (EXPIRADO)
+                            </td>
+<td class="p-4">
+<button class="sketch-border-sm px-2 py-1 hover:bg-primary-fixed">VER</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low cursor-pointer" onclick="openDetail()">
+<td class="p-4 font-label-md">#TCK-983</td>
+<td class="p-4">
+<div class="font-label-md">Jane Smith</div>
+<div class="text-[10px] text-secondary">jane@saas.io</div>
+</td>
+<td class="p-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="chat">chat</span>
+<span class="font-label-sm">Chat</span>
+</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="bg-blue-200 border-2 border-primary px-2 py-0.5 font-label-sm rounded-full w-fit">EN CURSO</span>
+<span class="bg-green-100 text-green-800 text-[10px] border border-green-800 px-1 rounded w-fit">RESPONDIDO</span>
+</div>
+</td>
+<td class="p-4 font-label-md">Agente Beta</td>
+<td class="p-4 font-label-md">2h</td>
+<td class="p-4">
+<button class="sketch-border-sm px-2 py-1 hover:bg-primary-fixed">VER</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low cursor-pointer" onclick="openDetail()">
+<td class="p-4 font-label-md">#TCK-984</td>
+<td class="p-4">
+<div class="font-label-md">Tech Corp</div>
+<div class="text-[10px] text-secondary">support@techcorp.biz</div>
+</td>
+<td class="p-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="phone">phone</span>
+<span class="font-label-sm">Teléfono</span>
+</td>
+<td class="p-4">
+<span class="bg-gray-200 border-2 border-primary px-2 py-0.5 font-label-sm rounded-full">ESPERANDO</span>
+</td>
+<td class="p-4 font-label-md italic text-secondary">Sin Asignar</td>
+<td class="p-4 font-label-md">15m</td>
+<td class="p-4">
+<button class="sketch-border-sm px-2 py-1 hover:bg-primary-fixed">VER</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Sketch -->
+<div class="flex justify-center gap-4 py-4">
+<button class="sketch-border-sm px-3 py-1 font-label-md">&lt;</button>
+<button class="sketch-border-sm px-3 py-1 bg-primary text-on-primary font-label-md">1</button>
+<button class="sketch-border-sm px-3 py-1 font-label-md">2</button>
+<button class="sketch-border-sm px-3 py-1 font-label-md">3</button>
+<button class="sketch-border-sm px-3 py-1 font-label-md">&gt;</button>
+</div>
+</section>
+</main>
+<!-- TICKET DETAIL SLIDE-OUT (MODAL-LIKE) -->
+<div class="fixed inset-0 z-50 hidden" id="ticket-detail">
+<div class="absolute inset-0 modal-overlay backdrop-blur-[2px]" onclick="closeDetail()"></div>
+<div class="absolute right-0 top-0 bottom-0 w-full max-w-4xl bg-surface border-l-4 border-primary flex flex-col shadow-2xl overflow-hidden animate-slide-in">
+<!-- Detail Header -->
+<header class="p-6 border-b-2 border-primary flex justify-between items-center bg-surface-container-high">
+<div>
+<h3 class="font-headline-md text-headline-md">Ticket #TCK-982</h3>
+<p class="text-secondary font-label-md">Asunto: Error de facturación en factura #8822</p>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-error-container hover:text-error transition-colors sketch-border-sm" data-icon="close" onclick="closeDetail()">close</button>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Chat/History -->
+<div class="flex-1 overflow-auto p-6 space-y-6">
+<div class="space-y-4">
+<!-- Message 1 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between font-label-sm">
+<span class="font-bold">John Doe (Cliente)</span>
+<span class="text-secondary">12 Oct, 10:20 AM</span>
+</div>
+<div class="sketch-border-sm p-4 bg-surface-container-lowest">
+                                Hola, se me cobró dos veces por mi suscripción este mes. Por favor, devuélvame los $29.99 extra.
+                            </div>
+</div>
+<!-- System Note -->
+<div class="flex justify-center">
+<div class="font-label-sm italic text-secondary bg-surface px-4 py-1 border border-dashed border-primary">
+                                El estado cambió a "En Curso" por Agente Alpha
+                            </div>
+</div>
+<!-- Agent Response -->
+<div class="flex flex-col gap-2 items-end">
+<div class="flex justify-between font-label-sm w-full">
+<span class="text-secondary">12 Oct, 11:45 AM</span>
+<span class="font-bold">Agente Alpha (Soporte)</span>
+</div>
+<div class="sketch-border-sm p-4 bg-primary-container text-on-primary-container max-w-[80%]">
+                                Hola John, estoy revisando esto ahora mismo. Verificaremos los registros de transacciones.
+                            </div>
+</div>
+<!-- Internal Note Section -->
+<div class="bg-yellow-50 border-2 border-dashed border-primary p-4 sketch-fill relative">
+<div class="font-label-sm font-bold text-secondary mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                                NOTA INTERNA (Privada)
+                            </div>
+<p class="font-label-md">Revisar log de Stripe ID 2938-XJ. Podría ser un retraso en los webhooks.</p>
+</div>
+</div>
+<!-- Response Input Area -->
+<div class="mt-8 space-y-4 border-t-2 border-primary pt-6">
+<div class="flex gap-4">
+<button class="font-label-md border-b-2 border-primary pb-1">Respuesta Pública</button>
+<button class="font-label-md text-secondary pb-1">Nota Interna</button>
+</div>
+<textarea class="w-full sketch-border-sm bg-surface-container p-4 font-body-md focus:outline-none" placeholder="Escribe tu respuesta..." rows="4"></textarea>
+<div class="flex justify-end gap-4">
+<button class="sketch-border-sm px-6 py-2 font-label-md hover:bg-surface-container-high">BORRADOR</button>
+<button class="sketch-border-lg bg-primary text-on-primary px-6 py-2 font-label-md sketch-shadow">ENVIAR RESPUESTA</button>
+</div>
+</div>
+</div>
+<!-- Sidebar Info -->
+<aside class="w-72 border-l-2 border-primary p-6 bg-surface-container-low space-y-6 overflow-auto">
+<div>
+<div class="font-label-sm uppercase text-secondary mb-2">Propiedades</div>
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-secondary">Responsable</span>
+<select class="sketch-border-sm bg-surface p-1 font-label-md">
+<option>Agente Alpha</option>
+<option>Agente Beta</option>
+</select>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-secondary">Estado</span>
+<select class="sketch-border-sm bg-surface p-1 font-label-md">
+<option>Abierto</option>
+<option>En Curso</option>
+<option>Resuelto</option>
+</select>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-secondary">Prioridad</span>
+<select class="sketch-border-sm bg-surface p-1 font-label-md text-error font-bold">
+<option>URGENTE</option>
+<option>Alta</option>
+<option>Media</option>
+<option>Baja</option>
+</select>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-primary">
+<div class="font-label-sm uppercase text-secondary mb-2">Información del Cliente</div>
+<div class="space-y-2">
+<div class="sketch-border-sm p-3 bg-surface-container-lowest">
+<div class="font-label-md font-bold">John Doe</div>
+<div class="text-sm">Valor de vida: $1,200</div>
+<div class="text-[10px] text-secondary">Cliente desde 2021</div>
+</div>
+<button class="w-full text-center text-sm underline font-label-sm">Ver Perfil del Usuario</button>
+</div>
+</div>
+<div class="pt-4 border-t border-primary">
+<div class="font-label-sm uppercase text-secondary mb-2">Estado de SLA</div>
+<div class="text-error font-bold font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="alarm_on">alarm_on</span>
+                            EXPIRADO 2d 1h
+                        </div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<!-- CREATE MANUAL TICKET MODAL -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4" id="create-modal">
+<div class="absolute inset-0 modal-overlay" onclick="closeModal()"></div>
+<div class="relative w-full max-w-lg bg-surface sketch-border-lg sketch-shadow p-gutter z-10 animate-scale-in">
+<h3 class="font-headline-md mb-gutter">Crear Ticket Manual</h3>
+<form class="space-y-4" onsubmit="event.preventDefault(); closeModal();">
+<div>
+<label class="block font-label-md mb-1">Correo del Cliente</label>
+<input class="w-full sketch-border-sm bg-surface-container p-2" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-md mb-1">Asunto</label>
+<input class="w-full sketch-border-sm bg-surface-container p-2" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md mb-1">Canal</label>
+<select class="w-full sketch-border-sm bg-surface-container p-2">
+<option>Teléfono</option>
+<option>Email Directo</option>
+<option>Otro</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md mb-1">Prioridad</label>
+<select class="w-full sketch-border-sm bg-surface-container p-2">
+<option>Baja</option>
+<option>Media</option>
+<option>Alta</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md mb-1">Descripción Inicial</label>
+<textarea class="w-full sketch-border-sm bg-surface-container p-2" rows="3"></textarea>
+</div>
+<div class="flex justify-end gap-4 pt-4">
+<button class="font-label-md underline" onclick="closeModal()" type="button">Cancelar</button>
+<button class="sketch-border-lg bg-primary text-on-primary px-8 py-2 font-label-md sketch-shadow" type="submit">CREAR TICKET</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        function openDetail() {
+            const el = document.getElementById('ticket-detail');
+            el.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            const el = document.getElementById('ticket-detail');
+            el.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openModal() {
+            const el = document.getElementById('create-modal');
+            el.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const el = document.getElementById('create-modal');
+            el.classList.add('hidden');
+        }
+
+        // Add some "hand-drawn" animation keyframes
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes slide-in {
+                from { transform: translateX(100%); }
+                to { transform: translateX(0); }
+            }
+            @keyframes scale-in {
+                from { transform: scale(0.95); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+            .animate-slide-in { animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+            .animate-scale-in { animation: scale-in 0.2s ease-out; }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>

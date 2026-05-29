@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estado Proyectos en Tiempo Real</title>
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-surface": "#2f3131",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#232221",
+                        "outline": "#747878",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-fixed-variant": "#474746",
+                        "on-primary-container": "#8a8989",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-tint": "#5f5e5e",
+                        "primary-container": "#222222",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "on-tertiary-fixed": "#1c1b1a",
+                        "on-primary-fixed": "#1b1c1c",
+                        "surface-container-high": "#e8e8e8",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-bright": "#f9f9f9",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary-container": "#8c8987",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed": "#e3e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#0c0c0b",
+                        "on-background": "#1a1c1c",
+                        "primary": "#0b0c0c",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-container": "#e3e2e2",
+                        "on-secondary-container": "#646464",
+                        "secondary": "#5e5e5e",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed": "#e6e2e0",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed-dim": "#c9c6c4",
+                        "surface": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "2px",
+                        "lg": "4px",
+                        "xl": "8px",
+                        "full": "12px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "label-sm": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            background-color: #f9f9f9;
+        }
+        .sketch-border-1 {
+            border: 2px solid #0b0c0c;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .sketch-border-2 {
+            border: 3px solid #0b0c0c;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .sketch-card {
+            border: 2px solid #0b0c0c;
+            transition: transform 0.1s ease;
+        }
+        .sketch-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .hand-drawn-x {
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #0b0c0c 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to top left, transparent calc(50% - 1px), #0b0c0c 50%, transparent calc(50% + 1px));
+        }
+        .diagonal-hash {
+            background-image: repeating-linear-gradient(45deg, #0b0c0c22 0, #0b0c0c22 1px, transparent 0, transparent 50%);
+            background-size: 10px 10px;
+        }
+        .sticky-note {
+            background-color: #fff9c4;
+            border: 1px solid #0b0c0c;
+            box-shadow: 2px 2px 0px 0px #0b0c0c;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center px-margin-desktop w-full h-16 border-b-2 border-primary bg-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-10 sticky top-0">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</span>
+<div class="h-8 w-px bg-primary mx-2"></div>
+<nav class="hidden md:flex gap-6">
+<a class="text-primary border-b-2 border-primary font-label-md text-label-md" href="#">Panel</a>
+<a class="text-secondary hover:bg-surface-container transition-colors p-1 font-label-md text-label-md" href="#">Tickets</a>
+<a class="text-secondary hover:bg-surface-container transition-colors p-1 font-label-md text-label-md" href="#">Usuarios</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="sketch-border-1 px-4 py-1 bg-white text-label-md font-label-md focus:outline-none focus:ring-0" placeholder="Buscar proyecto..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-primary">search</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined p-1 hover:bg-surface-container transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined p-1 hover:bg-surface-container transition-colors cursor-pointer" data-icon="help">help</span>
+<span class="material-symbols-outlined p-1 hover:bg-surface-container transition-colors cursor-pointer" data-icon="settings">settings</span>
+</div>
+<div class="w-8 h-8 sketch-border-1 bg-primary-container overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a middle-aged male executive in a bright studio environment. The lighting is crisp and modern, reflecting an enterprise-level professional aesthetic. The background is a soft, solid grey that fits perfectly within a light-themed dashboard. The mood is confident and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIKtZ1y0xaiB2LL2jjnPrHlP0hhag98mFqE2xD_Wnc9RjrjLr8YfRE5ipPYLqmPydHsUXWMjY6SpngC5yFBK3V6XWrOTgtjkggIwPlNHliKWNN7sEmFCS7nYtlneRB2RygySabAxbk17T751z0ZG1rcShWdGDEBOyr2k0yRNNRJrhcrD9URu5_-zWy_a_vbw10kknMN1Mfp65h5KSwzjjcV7XYno36M00MJ5cN2h5JZ7WiW38S9Q2kxFypDJsTHGsqogJxUi1FiPY"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 border-r-2 border-primary bg-surface sticky top-16">
+<div class="p-6">
+<h2 class="font-headline-md text-headline-md text-primary">Herramientas</h2>
+<p class="font-label-sm text-label-sm text-secondary">Consola de Admin</p>
+</div>
+<nav class="flex-grow">
+<ul class="flex flex-col">
+<li class="bg-primary-container text-on-primary-container border-2 border-primary m-2 p-3 flex items-center gap-3 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Panel</span>
+</li>
+<li class="text-secondary p-4 hover:bg-surface-container-low flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</li>
+<li class="text-secondary p-4 hover:bg-surface-container-low flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Usuarios</span>
+</li>
+<li class="text-secondary p-4 hover:bg-surface-container-low flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Compras</span>
+</li>
+<li class="text-secondary p-4 hover:bg-surface-container-low flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="view_kanban">view_kanban</span>
+<span class="font-label-md text-label-md">Proyectos</span>
+</li>
+</ul>
+</nav>
+<div class="p-4 border-t-2 border-primary">
+<button class="flex items-center gap-3 text-secondary p-2 hover:bg-surface-container-low w-full transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow p-8 min-h-screen">
+<div class="flex flex-col gap-6 max-w-container-max mx-auto">
+<!-- Page Header & Alert Banner Area -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Estado de proyectos en tiempo real</h1>
+<p class="font-body-md text-body-md text-secondary">Vista general del flujo de desarrollo y validación.</p>
+</div>
+<div class="flex gap-3">
+<button class="sketch-border-2 bg-white px-4 py-2 font-label-md text-label-md flex items-center gap-2 active:translate-x-[1px] active:translate-y-[1px]">
+<span class="material-symbols-outlined">filter_list</span> Filtrar
+                            </button>
+<button class="sketch-border-2 bg-primary text-on-primary px-4 py-2 font-label-md text-label-md flex items-center gap-2 active:translate-x-[1px] active:translate-y-[1px]">
+<span class="material-symbols-outlined">add</span> Nuevo Proyecto
+                            </button>
+</div>
+</div>
+<!-- Alert Banner -->
+<div class="sketch-border-2 bg-error-container p-4 flex items-center gap-4 animate-pulse" id="error-alert">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="font-label-md text-label-md text-on-error-container">
+<strong>¡ALERTA!:</strong> No se puede mover a "Disponible" un proyecto que aún está marcado como "En Desarrollo". Por favor, completa la fase de desarrollo primero.
+                        </p>
+<button class="ml-auto material-symbols-outlined text-error" onclick="document.getElementById('error-alert').classList.add('hidden')">close</button>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+<!-- Column: En Evaluación -->
+<div class="flex flex-col gap-4">
+<div class="sketch-border-1 bg-surface-container p-3">
+<h3 class="font-label-md text-label-md font-bold uppercase">En Evaluación</h3>
+<p class="text-[10px] font-label-sm text-secondary">Última actualización: Hoy, 09:15 AM</p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Card -->
+<div class="sketch-card bg-white p-4 cursor-pointer" onclick="openDetail('Migración Cloud')">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold">Migración Cloud</h4>
+<span class="w-3 h-3 rounded-full bg-secondary-fixed"></span>
+</div>
+<div class="flex flex-col gap-1 text-[12px] font-label-sm text-secondary">
+<p>Líder: Sarah Jenkins</p>
+<p>Finaliza: 20 Dic, 2023</p>
+</div>
+<div class="mt-4 pt-2 border-t border-dashed border-primary flex justify-between items-center">
+<span class="px-2 py-0.5 sketch-border-1 bg-surface-container-low text-[10px] uppercase">Evaluación</span>
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: En Desarrollo -->
+<div class="flex flex-col gap-4">
+<div class="sketch-border-1 bg-surface-container p-3">
+<h3 class="font-label-md text-label-md font-bold uppercase">En Desarrollo</h3>
+<p class="text-[10px] font-label-sm text-secondary">Última actualización: Ayer, 04:30 PM</p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Card -->
+<div class="sketch-card bg-white p-4 cursor-pointer" onclick="openDetail('Rediseño de App')">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold">Rediseño de App</h4>
+<span class="w-3 h-3 rounded-full bg-primary-fixed-dim animate-pulse"></span>
+</div>
+<div class="flex flex-col gap-1 text-[12px] font-label-sm text-secondary">
+<p>Líder: Marcus Thorne</p>
+<p>Finaliza: 15 Ene, 2024</p>
+</div>
+<div class="mt-4 pt-2 border-t border-dashed border-primary flex justify-between items-center">
+<span class="px-2 py-0.5 sketch-border-1 bg-primary-container text-white text-[10px] uppercase">Programación</span>
+<span class="material-symbols-outlined text-[16px]">attachment</span>
+</div>
+</div>
+<!-- Card -->
+<div class="sketch-card bg-white p-4 cursor-pointer" onclick="openDetail('API Gateway V2')">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold">API Gateway V2</h4>
+<span class="w-3 h-3 rounded-full bg-primary-fixed-dim"></span>
+</div>
+<div class="flex flex-col gap-1 text-[12px] font-label-sm text-secondary">
+<p>Líder: Alex River</p>
+<p>Finaliza: 28 Dic, 2023</p>
+</div>
+<div class="mt-4 pt-2 border-t border-dashed border-primary flex justify-between items-center">
+<span class="px-2 py-0.5 sketch-border-1 bg-primary-container text-white text-[10px] uppercase">Bugfixing</span>
+<div class="flex -space-x-2">
+<div class="w-5 h-5 rounded-full border border-primary bg-surface-container-high text-[8px] flex items-center justify-center">+2</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: En Pruebas -->
+<div class="flex flex-col gap-4">
+<div class="sketch-border-1 bg-surface-container p-3">
+<h3 class="font-label-md text-label-md font-bold uppercase">En Pruebas</h3>
+<p class="text-[10px] font-label-sm text-secondary">Última actualización: Hoy, 10:00 AM</p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Card -->
+<div class="sketch-card bg-white p-4 cursor-pointer" onclick="openDetail('Payment SDK')">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold">Payment SDK</h4>
+<span class="w-3 h-3 rounded-full bg-outline"></span>
+</div>
+<div class="flex flex-col gap-1 text-[12px] font-label-sm text-secondary">
+<p>Líder: Elena Rodriguez</p>
+<p>Finaliza: 12 Dic, 2023</p>
+</div>
+<div class="mt-4 pt-2 border-t border-dashed border-primary flex justify-between items-center">
+<span class="px-2 py-0.5 sketch-border-1 bg-surface-variant text-[10px] uppercase">Auditoría QA</span>
+<span class="material-symbols-outlined text-[16px] text-error">priority_high</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Disponible -->
+<div class="flex flex-col gap-4">
+<div class="sketch-border-1 bg-surface-container p-3">
+<h3 class="font-label-md text-label-md font-bold uppercase">Disponible</h3>
+<p class="text-[10px] font-label-sm text-secondary">Última actualización: hace 2 horas</p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Card -->
+<div class="sketch-card bg-white p-4 cursor-pointer opacity-70" onclick="openDetail('Módulo de Auth')">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold">Módulo de Auth</h4>
+<span class="w-3 h-3 rounded-full bg-primary" style="background-color: #4ade80;"></span>
+</div>
+<div class="flex flex-col gap-1 text-[12px] font-label-sm text-secondary">
+<p>Líder: Dave Smith</p>
+<p>Lanzado: 01 Dic, 2023</p>
+</div>
+<div class="mt-4 pt-2 border-t border-dashed border-primary flex justify-between items-center">
+<span class="px-2 py-0.5 sketch-border-1 bg-on-primary-container text-white text-[10px] uppercase">En Vivo</span>
+<span class="material-symbols-outlined text-[16px] text-success">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Note Annotation -->
+<div class="sticky-note p-4 w-64 rotate-2 self-start mt-8">
+<p class="font-label-sm text-label-sm">Nota: Arrastrar tarjetas entre columnas activará validaciones en tiempo real.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Project Detail Modal (Overlay) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" id="detail-modal">
+<!-- Background Hash Overlay -->
+<div class="absolute inset-0 bg-black/40 diagonal-hash" onclick="closeDetail()"></div>
+<div class="relative w-full max-w-2xl bg-white sketch-border-2 p-8 overflow-y-auto max-h-[921px]">
+<button class="absolute top-4 right-4 material-symbols-outlined sketch-border-1 p-1 hover:bg-surface-container" onclick="closeDetail()">close</button>
+<header class="mb-6">
+<div class="flex items-center gap-3 mb-2">
+<h2 class="font-headline-lg text-headline-lg" id="modal-title">Detalles del Proyecto</h2>
+<span class="px-2 py-1 sketch-border-1 text-label-sm bg-primary-container text-white">ACTIVO</span>
+</div>
+<hr class="border-t-2 border-primary"/>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<div>
+<h4 class="font-label-md text-label-md font-bold uppercase mb-1">Descripción</h4>
+<p class="font-body-md text-body-md text-secondary">Esta es una descripción detallada del proyecto. Aquí se explican los objetivos principales y el alcance actual del desarrollo bajo la metodología ágil.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold uppercase mb-1">Equipo</h4>
+<div class="flex flex-wrap gap-2 mt-2">
+<div class="sketch-border-1 px-3 py-1 bg-surface-container text-label-sm">Líder: Marcus T.</div>
+<div class="sketch-border-1 px-3 py-1 bg-surface-container text-label-sm">Dev: Sofia G.</div>
+<div class="sketch-border-1 px-3 py-1 bg-surface-container text-label-sm">QA: Peter L.</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold uppercase mb-1">Visualización del Proyecto</h4>
+<div class="w-full aspect-video sketch-border-1 hand-drawn-x flex items-center justify-center bg-surface-container-low">
+<!-- Placeholder for Image -->
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div>
+<h4 class="font-label-md text-label-md font-bold uppercase mb-2">Características</h4>
+<ul class="flex flex-col gap-2">
+<li class="flex items-center gap-2 font-body-md">
+<span class="material-symbols-outlined text-[18px]">check_box</span> Autenticación Biométrica
+                            </li>
+<li class="flex items-center gap-2 font-body-md">
+<span class="material-symbols-outlined text-[18px]">check_box</span> Sincronización Offline
+                            </li>
+<li class="flex items-center gap-2 font-body-md">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span> Modo Oscuro Automático
+                            </li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold uppercase mb-2">Historial</h4>
+<div class="flex flex-col gap-4 pl-4 border-l-2 border-primary border-dashed">
+<div class="relative">
+<div class="absolute -left-[22px] top-1 w-3 h-3 bg-primary border border-primary rotate-45"></div>
+<p class="font-label-sm text-[11px] text-secondary">Hace 2 horas</p>
+<p class="font-label-md text-label-md">Movido a "En Pruebas" por Marcus</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[22px] top-1 w-3 h-3 bg-white border border-primary rotate-45"></div>
+<p class="font-label-sm text-[11px] text-secondary">Ayer</p>
+<p class="font-label-md text-label-md">Fase de diseño aprobada</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="mt-10 flex justify-end gap-3">
+<button class="sketch-border-1 px-6 py-2 font-label-md text-label-md active:translate-y-[1px]" onclick="closeDetail()">Cerrar</button>
+<button class="sketch-border-2 bg-primary text-on-primary px-6 py-2 font-label-md text-label-md active:translate-y-[2px]">Editar Proyecto</button>
+</footer>
+</div>
+</div>
+<!-- FAB for quick action -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary sketch-border-2 rounded-full flex items-center justify-center active:scale-90 transition-transform shadow-lg z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<script>
+        function openDetail(title) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        console.log("Sistema cargado. Vista de wireframe lista.");
+    </script>
+</body></html>

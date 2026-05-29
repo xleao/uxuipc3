@@ -1,0 +1,466 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#747878",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-background": "#1a1c1c",
+                    "error-container": "#ffdad6",
+                    "primary": "#0b0c0c",
+                    "on-tertiary-fixed-variant": "#484645",
+                    "on-secondary": "#ffffff",
+                    "background": "#f9f9f9",
+                    "tertiary-container": "#232221",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-surface-variant": "#444748",
+                    "tertiary-fixed-dim": "#c9c6c4",
+                    "surface-tint": "#5f5e5e",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#1c1b1a",
+                    "tertiary-fixed": "#e6e2e0",
+                    "inverse-surface": "#2f3131",
+                    "on-surface": "#1a1c1c",
+                    "surface-container-low": "#f3f3f3",
+                    "secondary": "#5e5e5e",
+                    "on-secondary-container": "#646464",
+                    "tertiary": "#0c0c0b",
+                    "secondary-fixed": "#e3e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-container": "#8c8987",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface": "#f9f9f9",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#e3e2e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-dim": "#dadada",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-primary-container": "#8a8989",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container": "#eeeeee",
+                    "primary-container": "#222222",
+                    "on-primary-fixed": "#1b1c1c",
+                    "on-secondary-fixed-variant": "#464747",
+                    "surface-container-high": "#e8e8e8",
+                    "primary-fixed": "#e5e2e1",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "40px",
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Bricolage Grotesque"],
+                    "body-md": ["Bricolage Grotesque"],
+                    "headline-md": ["Bricolage Grotesque"],
+                    "body-lg": ["Bricolage Grotesque"],
+                    "headline-lg": ["Bricolage Grotesque"],
+                    "headline-lg-mobile": ["Bricolage Grotesque"],
+                    "label-sm": ["Bricolage Grotesque"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sketch-border {
+            border: 2px solid #0b0c0c;
+            box-shadow: 4px 4px 0px 0px #0b0c0c;
+        }
+        .sketch-border-sm {
+            border: 1px solid #0b0c0c;
+            box-shadow: 2px 2px 0px 0px #0b0c0c;
+        }
+        .sketch-input {
+            border: 1px solid #0b0c0c;
+            transition: all 0.2s ease;
+        }
+        .sketch-input:focus {
+            box-shadow: 3px 3px 0px 0px #0b0c0c;
+            outline: none;
+        }
+        .sketch-button-primary {
+            border: 2px solid #0b0c0c;
+            box-shadow: 4px 4px 0px 0px #0b0c0c;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .sketch-button-primary:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #0b0c0c;
+        }
+        .diagonal-hash {
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 1px, transparent 0, transparent 50%);
+            background-size: 10px 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar (Authority Source: Shared Components JSON) -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary bg-surface overflow-y-auto shrink-0">
+<div class="p-6">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</h1>
+<p class="text-label-sm text-secondary">Internal Tools • Admin Console</p>
+</div>
+<nav class="flex-1 space-y-1 mt-4"><a class="flex items-center gap-3 bg-primary-container text-on-primary-container border-2 border-primary m-2 p-3 font-label-md transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+                Tickets
+            </a>
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Users
+            </a>
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                Purchases
+            </a>
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="view_kanban">view_kanban</span>
+                Projects
+            </a></nav>
+<div class="p-4 border-t-2 border-primary">
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-surface-container-low transition-colors font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Log Out
+            </a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar (Authority Source: Shared Components JSON) -->
+<header class="w-full h-16 border-b-2 border-primary bg-surface flex justify-between items-center px-margin-desktop shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-10">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">Alta unificada de cliente</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded border border-primary text-label-sm font-bold">ALTO</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="sketch-input pl-10 pr-4 py-1.5 w-64 bg-surface font-label-md" placeholder="Buscar procesos..." type="text">
+<span class="material-symbols-outlined absolute left-2 top-2 text-primary" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-container transition-colors active:translate-x-[1px] active:translate-y-[1px]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container transition-colors active:translate-x-[1px] active:translate-y-[1px]">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 hover:bg-surface-container transition-colors active:translate-x-[1px] active:translate-y-[1px]">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 sketch-border-sm bg-surface-container overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a corporate professional with a friendly smile, set against a neutral, high-key studio background. The lighting is soft and flat, mimicking a modern web interface's clean aesthetic. The overall mood is approachable and professional, using a minimalist color palette consistent with a business dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnDrIR08GlL1haunA_jrCXEeQrv9SML3doY4ywFCHRFy0BnD9beyMg4mm3VYky15P_imUNocT_aXexqD6dmH0iAIHNPvm5Yhgx8p6uypuLUtuJTugQQTLDW6mUmEWVCJYui1ASyA4PtFbopoN2c7-LoI2jxsbpG2tedy7znsRUeaolsL_pbP_yKSftbI2Ew7XY9Laa_O1o1g728nfOon7q8fC5bPhU9vB42-Y_IR6CXKkf3p5-opat0PD7zgMggOiSZlaOhFmDbpI">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-margin-desktop bg-surface-container-low diagonal-hash">
+<div class="max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: The Unified Form -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Progress Bar (Sketch Style) -->
+<div class="bg-surface sketch-border p-4 flex justify-between items-center">
+<div class="flex gap-4">
+<div class="w-12 h-2 bg-primary"></div>
+<div class="w-12 h-2 bg-primary"></div>
+<div class="w-12 h-2 bg-outline-variant"></div>
+<div class="w-12 h-2 bg-outline-variant"></div>
+</div>
+<span class="font-label-md text-primary" id="autosave-indicator">
+<span class="material-symbols-outlined align-middle mr-1 text-[16px]" data-icon="cloud_done">cloud_done</span>
+                            Guardado automático activado
+                        </span>
+</div>
+<!-- Section 1: Datos Básicos -->
+<section class="bg-surface sketch-border p-6 space-y-4">
+<div class="flex items-center gap-2 border-b-2 border-primary pb-2">
+<span class="material-symbols-outlined text-primary" data-icon="business">business</span>
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight">Sección 1: Datos básicos</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="font-label-md block">Razón Social</label>
+<input class="w-full sketch-input p-3 bg-surface" placeholder="Ej: Corp Soluciones S.A." type="text">
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">RUC (Validación en tiempo real)</label>
+<div class="relative">
+<input class="w-full sketch-input p-3 bg-surface" id="ruc-input" placeholder="20XXXXXXXXX" type="text">
+<div class="hidden absolute right-3 top-3" id="ruc-loading">
+<span class="material-symbols-outlined animate-spin text-[20px]" data-icon="sync">sync</span>
+</div>
+</div>
+<span class="hidden text-error font-label-sm" id="ruc-alert">RUC ya existe en el sistema CRM</span>
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Giro del negocio</label>
+<select class="w-full sketch-input p-3 bg-surface font-body-md appearance-none">
+<option>Tecnología y Software</option>
+<option>Retail / Comercio</option>
+<option>Manufactura</option>
+<option>Servicios Profesionales</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Dirección Fiscal</label>
+<input class="w-full sketch-input p-3 bg-surface" placeholder="Av. Principal 123..." type="text">
+</div>
+</div>
+</section>
+<!-- Section 2: Contacto Principal -->
+<section class="bg-surface sketch-border p-6 space-y-4">
+<div class="flex items-center gap-2 border-b-2 border-primary pb-2">
+<span class="material-symbols-outlined text-primary" data-icon="contact_phone">contact_phone</span>
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight">Sección 2: Contacto principal</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="font-label-md block">Nombre completo</label>
+<input class="w-full sketch-input p-3 bg-surface" type="text">
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Cargo</label>
+<input class="w-full sketch-input p-3 bg-surface" type="text">
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Teléfono / WhatsApp</label>
+<input class="w-full sketch-input p-3 bg-surface" placeholder="+51 9XX XXX XXX" type="tel">
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Correo electrónico</label>
+<input class="w-full sketch-input p-3 bg-surface" placeholder="nombre@empresa.com" type="email">
+</div>
+</div>
+</section>
+<!-- Section 3: Datos de Facturación -->
+<section class="bg-surface sketch-border p-6 space-y-4">
+<div class="flex items-center gap-2 border-b-2 border-primary pb-2">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight">Sección 3: Facturación</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="space-y-1">
+<label class="font-label-md block">Condición de pago</label>
+<select class="w-full sketch-input p-3 bg-surface">
+<option>Contado</option>
+<option>Crédito 30 días</option>
+<option>Crédito 60 días</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Moneda</label>
+<div class="flex gap-4 p-2">
+<label class="flex items-center gap-2 font-label-md">
+<input class="w-4 h-4 accent-primary" name="moneda" type="radio"> USD
+                                    </label>
+<label class="flex items-center gap-2 font-label-md">
+<input checked="" class="w-4 h-4 accent-primary" name="moneda" type="radio"> PEN
+                                    </label>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Lista de precios</label>
+<select class="w-full sketch-input p-3 bg-surface">
+<option>Distribuidor A</option>
+<option>Minorista Standard</option>
+<option>Corporativo VIP</option>
+</select>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-md block">Dirección de entrega</label>
+<textarea class="w-full sketch-input p-3 bg-surface" rows="2"></textarea>
+</div>
+</section>
+<!-- Form Actions -->
+<div class="flex justify-end gap-4 pb-12">
+<button class="px-8 py-3 font-headline-md uppercase bg-surface text-primary sketch-border-sm hover:bg-surface-container transition-colors">
+                            Cancelar
+                        </button>
+<button class="px-10 py-3 font-headline-md uppercase bg-primary text-on-primary sketch-button-primary" onclick="simulateSuccess()">
+                            Registrar Cliente
+                        </button>
+</div>
+</div>
+<!-- Right Column: Project Context & Sticky Notes -->
+<aside class="lg:col-span-4 space-y-gutter">
+<!-- Project Context Note -->
+<div class="bg-[#FFF9C4] sketch-border p-6 rotate-1 transform space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+<span class="font-headline-md">Contexto</span>
+</div>
+<p class="text-body-md leading-relaxed">
+                            Un solo formulario para <strong>CRM + Facturación</strong>. Elimina los 5 formularios en 3 sistemas (CRM, Facturación y Google Sheets).
+                        </p>
+<div class="space-y-2">
+<h4 class="font-label-md underline">Usuarios que la usan:</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface sketch-border-sm text-label-sm">Pato y equipo Ventas</span>
+<span class="px-2 py-1 bg-surface sketch-border-sm text-label-sm">Atención al cliente</span>
+<span class="px-2 py-1 bg-surface sketch-border-sm text-label-sm">Carla (Facturación)</span>
+</div>
+</div>
+</div>
+<!-- Feature Checklist -->
+<div class="bg-surface sketch-border p-6 space-y-4">
+<h3 class="font-headline-md border-b border-primary pb-2">Checklist UX</h3>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_box" style="font-variation-settings: 'FILL' 1;">check_box</span>
+<span class="font-label-md">Validación RUC en tiempo real</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_box" style="font-variation-settings: 'FILL' 1;">check_box</span>
+<span class="font-label-md">Autosave activo cada 30s</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_box_outline_blank">check_box_outline_blank</span>
+<span class="font-label-md">Confirmación multicanal</span>
+</li>
+</ul>
+</div>
+<!-- System Status Card -->
+<div class="bg-primary p-6 sketch-border text-on-primary space-y-4">
+<h3 class="font-headline-md">Estado Sistemas</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-label-md">SAP B1 API</span>
+<span class="w-3 h-3 rounded-full bg-green-400"></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-md">Salesforce CRM</span>
+<span class="w-3 h-3 rounded-full bg-green-400"></span>
+</div>
+<div class="flex justify-between items-center opacity-50">
+<span class="font-label-md line-through">Google Sheets</span>
+<span class="material-symbols-outlined text-label-sm" data-icon="close">close</span>
+</div>
+</div>
+</div>
+</aside></div>
+</main></div>
+<!-- Success Modal (Hidden by default) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center hidden" id="success-modal">
+<div class="absolute inset-0 bg-primary opacity-40 diagonal-hash"></div>
+<div class="bg-surface sketch-border p-10 max-w-md w-full relative z-10 text-center space-y-6">
+<div class="w-20 h-20 bg-primary mx-auto flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-5xl" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg mb-2">¡Operación Exitosa!</h3>
+<p class="text-body-md">Cliente registrado en CRM y facturación. Acceso al portal activado automáticamente.</p>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-headline-md sketch-button-primary uppercase" onclick="closeModal()">
+                    Volver al Dashboard
+                </button>
+</div>
+</div>
+<!-- Mobile Nav (Authority Source: Shared Components JSON) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface border-t-2 border-primary flex justify-around items-center px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-[10px] font-label-md">Tickets</span>
+</a>
+<div class="bg-primary text-on-primary p-3 -mt-10 sketch-border-sm rounded-full">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] font-label-md">Shop</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic
+        const rucInput = document.getElementById('ruc-input');
+        const rucAlert = document.getElementById('ruc-alert');
+        const rucLoading = document.getElementById('ruc-loading');
+        const modal = document.getElementById('success-modal');
+        const autosave = document.getElementById('autosave-indicator');
+
+        // Simulate RUC validation
+        rucInput.addEventListener('input', (e) => {
+            if(e.target.value.length >= 11) {
+                rucLoading.classList.remove('hidden');
+                setTimeout(() => {
+                    rucLoading.classList.add('hidden');
+                    // Simulation: show error for specific test value
+                    if(e.target.value === '20123456789') {
+                        rucAlert.classList.remove('hidden');
+                        rucInput.classList.add('border-error');
+                    } else {
+                        rucAlert.classList.add('hidden');
+                        rucInput.classList.remove('border-error');
+                    }
+                }, 800);
+            }
+        });
+
+        // Simulate Autosave pulse
+        setInterval(() => {
+            autosave.classList.add('opacity-40');
+            setTimeout(() => autosave.classList.remove('opacity-40'), 500);
+        }, 30000);
+
+        function simulateSuccess() {
+            modal.classList.remove('hidden');
+            // Reset "Autosave" indicator to show finality
+            autosave.innerHTML = '<span class="material-symbols-outlined align-middle mr-1 text-[16px]" data-icon="done_all" style="font-variation-settings: \'FILL\' 1;">done_all</span> Sincronizado totalmente';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+    </script>
+
+
+</body></html>

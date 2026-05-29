@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel de Administrador - Gestión de Usuarios</title>
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-surface": "#2f3131",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#232221",
+                        "outline": "#747878",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-fixed-variant": "#474746",
+                        "on-primary-container": "#8a8989",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-tint": "#5f5e5e",
+                        "primary-container": "#222222",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "on-tertiary-fixed": "#1c1b1a",
+                        "on-primary-fixed": "#1b1c1c",
+                        "surface-container-high": "#e8e8e8",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-bright": "#f9f9f9",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary-container": "#8c8987",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed": "#e3e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#0c0c0b",
+                        "on-background": "#1a1c1c",
+                        "primary": "#0b0c0c",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-container": "#e3e2e2",
+                        "on-secondary-container": "#646464",
+                        "secondary": "#5e5e5e",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed": "#e6e2e0",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed-dim": "#c9c6c4",
+                        "surface": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "label-sm": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .sketch-border { border: 2px solid #000; border-radius: 4px; box-shadow: 3px 3px 0px 0px #000; }
+        .sketch-border-thin { border: 1px solid #000; border-radius: 2px; }
+        .sketch-shadow { box-shadow: 4px 4px 0px 0px #000; }
+        .sketch-fill-primary { background-color: #0b0c0c; color: #fff; }
+        .sketch-fill-danger { border: 2px solid #ba1a1a; box-shadow: 3px 3px 0px 0px #ba1a1a; }
+        .diagonal-hash { background: repeating-linear-gradient(45deg, rgba(0,0,0,0.1), rgba(0,0,0,0.1) 10px, rgba(0,0,0,0.2) 10px, rgba(0,0,0,0.2) 20px); }
+        .peel-effect { position: relative; }
+        .peel-effect::after { content: ''; position: absolute; bottom: 0; right: 0; border-width: 8px; border-style: solid; border-color: transparent white white transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex">
+<!-- SIDEBAR NAVIGATION (SideNavBar) -->
+<aside class="h-screen w-64 border-r-2 border-primary flex flex-col bg-surface">
+<div class="p-6 border-b-2 border-primary">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Herramientas Internas</h1>
+<p class="font-label-md text-label-md text-secondary">Consola de Admin</p>
+</div>
+<nav class="flex-grow py-4 overflow-y-auto">
+<div class="space-y-1">
+<a class="flex items-center p-4 text-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md">Panel Control</span>
+</a>
+<a class="flex items-center p-4 text-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">confirmation_number</span>
+<span class="font-label-md">Tickets</span>
+</a>
+<!-- Active Tab: Usuarios -->
+<a class="flex items-center bg-primary-container text-on-primary-container border-2 border-primary m-2 p-3 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span class="font-label-md">Usuarios</span>
+</a>
+<a class="flex items-center p-4 text-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">shopping_cart</span>
+<span class="font-label-md">Compras</span>
+</a>
+<a class="flex items-center p-4 text-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">view_kanban</span>
+<span class="font-label-md">Proyectos</span>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t-2 border-primary">
+<button class="flex items-center w-full p-2 text-secondary hover:bg-surface-container-low">
+<span class="material-symbols-outlined mr-3">logout</span>
+<span class="font-label-md">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="flex-grow flex flex-col min-h-screen">
+<!-- TOP NAV (TopNavBar) -->
+<header class="flex justify-between items-center px-10 w-full h-16 border-b-2 border-primary bg-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-10">
+<div class="flex items-center space-x-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</span>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative flex items-center sketch-border-thin px-3 py-1 bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md" placeholder="Buscar usuarios..." type="text"/>
+</div>
+<div class="flex space-x-4 items-center">
+<button class="material-symbols-outlined hover:bg-surface-container transition-colors p-1">notifications</button>
+<button class="material-symbols-outlined hover:bg-surface-container transition-colors p-1">help</button>
+<button class="material-symbols-outlined hover:bg-surface-container transition-colors p-1">settings</button>
+<div class="w-8 h-8 sketch-border overflow-hidden bg-secondary-fixed">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARS2cKWtU3FFw4aturXFM8543pKj6aD87RWiEsAjcFCb71Ca94ModjJVtbTlu9UCogofI-QO2f30GnmDUACPypj5NoTBXCLI_pnIMgfLeifqKrD6a39RkM1O-roO4JFw2NEjFX5rC4XbgPV_z9lbq8jfQPp7W8BdGz9g-d9xtNbVra0g6zOxIjWwzzaFM3VU2ou45QE3Y88B252549sghSoFiNqg6xSbXF4AZDQQyxiqf4vj6_dWemK1VScCrnwZ7oaLVUY55IFrE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- DASHBOARD AREA -->
+<section class="p-margin-desktop flex-grow overflow-y-auto">
+<div class="max-w-container-max mx-auto space-y-gutter">
+<!-- Page Header -->
+<div class="flex justify-between items-end border-b-2 border-primary pb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg">Gestión de Usuarios</h2>
+<p class="text-secondary font-body-md">Administra los accesos y roles de la organización.</p>
+</div>
+<button class="sketch-border sketch-fill-primary px-6 py-2 font-label-md flex items-center hover:bg-primary-container hover:text-on-primary-container transition-all active:translate-x-[1px] active:translate-y-[1px]">
+<span class="material-symbols-outlined mr-2">person_add</span>
+                    Nuevo Usuario
+                </button>
+</div>
+<!-- User List Table (Sketchy Style) -->
+<div class="sketch-border bg-surface-container-lowest overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high border-b-2 border-primary">
+<tr>
+<th class="p-4 font-label-md border-r-2 border-primary">Nombre</th>
+<th class="p-4 font-label-md border-r-2 border-primary">Rol</th>
+<th class="p-4 font-label-md border-r-2 border-primary">Área</th>
+<th class="p-4 font-label-md border-r-2 border-primary">Estado</th>
+<th class="p-4 font-label-md border-r-2 border-primary">Última Sesión</th>
+<th class="p-4 font-label-md text-center">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y-2 divide-primary">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center space-x-3 border-r-2 border-primary">
+<div class="w-10 h-10 sketch-border-thin bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-md font-bold">Carlos Rodríguez</p>
+<p class="text-xs text-secondary">carlos.r@company.com</p>
+</div>
+</td>
+<td class="p-4 border-r-2 border-primary">
+<span class="sketch-border-thin px-2 py-0.5 text-xs">Administrador</span>
+</td>
+<td class="p-4 border-r-2 border-primary">IT Services</td>
+<td class="p-4 border-r-2 border-primary">
+<span class="flex items-center text-xs">
+<span class="w-2 h-2 rounded-full bg-green-500 mr-2 border border-black"></span>
+                                        Activo
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-primary text-xs">Hoy, 10:45 AM</td>
+<td class="p-4 text-center space-x-2">
+<button class="material-symbols-outlined text-secondary hover:text-primary active:scale-90 transition-transform" onclick="toggleDrawer()">edit</button>
+<button class="material-symbols-outlined text-secondary hover:text-primary active:scale-90 transition-transform">visibility</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center space-x-3 border-r-2 border-primary">
+<div class="w-10 h-10 sketch-border-thin bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-md font-bold">Ana Martínez</p>
+<p class="text-xs text-secondary">ana.m@company.com</p>
+</div>
+</td>
+<td class="p-4 border-r-2 border-primary">
+<span class="sketch-border-thin px-2 py-0.5 text-xs">Editor</span>
+</td>
+<td class="p-4 border-r-2 border-primary">Marketing</td>
+<td class="p-4 border-r-2 border-primary">
+<span class="flex items-center text-xs">
+<span class="w-2 h-2 rounded-full bg-green-500 mr-2 border border-black"></span>
+                                        Activo
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-primary text-xs">Ayer, 4:20 PM</td>
+<td class="p-4 text-center space-x-2">
+<button class="material-symbols-outlined text-secondary hover:text-primary" onclick="toggleDrawer()">edit</button>
+<button class="material-symbols-outlined text-secondary hover:text-primary">visibility</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center space-x-3 border-r-2 border-primary">
+<div class="w-10 h-10 sketch-border-thin bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-md font-bold">Jaime Sosa</p>
+<p class="text-xs text-secondary">j.sosa@company.com</p>
+</div>
+</td>
+<td class="p-4 border-r-2 border-primary">
+<span class="sketch-border-thin px-2 py-0.5 text-xs">Lector</span>
+</td>
+<td class="p-4 border-r-2 border-primary">Ventas</td>
+<td class="p-4 border-r-2 border-primary">
+<span class="flex items-center text-xs">
+<span class="w-2 h-2 rounded-full bg-yellow-400 mr-2 border border-black"></span>
+                                        Inactivo
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-primary text-xs">15 Oct, 2023</td>
+<td class="p-4 text-center space-x-2">
+<button class="material-symbols-outlined text-secondary hover:text-primary" onclick="toggleDrawer()">edit</button>
+<button class="material-symbols-outlined text-secondary hover:text-primary">visibility</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Annotation Sticky Note -->
+<div class="w-64 sketch-border bg-[#fff9c4] p-4 peel-effect -rotate-2 ml-4">
+<p class="font-label-md text-primary">TIP: Haz clic en el icono del lápiz para editar los permisos específicos y roles asignados.</p>
+</div>
+<!-- Danger Zone Section -->
+<div class="sketch-fill-danger bg-[#fff0f0] p-6 space-y-4">
+<h3 class="font-headline-md text-error flex items-center">
+<span class="material-symbols-outlined mr-2">warning</span>
+                    Acciones Irreversibles
+                </h3>
+<p class="text-error font-body-md">Las acciones en esta zona no se pueden deshacer. Por favor proceda con extrema precaución.</p>
+<div class="flex flex-wrap gap-4">
+<button class="sketch-border border-error text-error px-4 py-2 font-label-md hover:bg-error-container transition-all" onclick="openModal()">
+                        Eliminar Usuario Seleccionado
+                    </button>
+<button class="sketch-border border-error text-error px-4 py-2 font-label-md hover:bg-error-container transition-all">
+                        Revocar Todos los Tokens de Acceso
+                    </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- SIDEBAR DRAWER (Edit User) -->
+<div class="fixed inset-0 bg-black/40 hidden z-40 transition-opacity" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<div class="fixed top-0 right-0 h-full w-96 bg-surface border-l-4 border-primary z-50 transform translate-x-full transition-transform duration-300 sketch-shadow flex flex-col" id="drawer">
+<div class="p-6 border-b-2 border-primary flex justify-between items-center">
+<h2 class="font-headline-md">Editar Usuario</h2>
+<button class="material-symbols-outlined" onclick="toggleDrawer()">close</button>
+</div>
+<div class="p-6 flex-grow overflow-y-auto space-y-6">
+<div class="space-y-4">
+<div>
+<label class="block font-label-md mb-2">Nombre Completo</label>
+<input class="w-full sketch-border-thin p-2 font-body-md focus:outline-none bg-surface-container-lowest" type="text" value="Carlos Rodríguez"/>
+</div>
+<div>
+<label class="block font-label-md mb-2">Email</label>
+<input class="w-full sketch-border-thin p-2 font-body-md focus:outline-none bg-surface-container-lowest" type="email" value="carlos.r@company.com"/>
+</div>
+<div>
+<label class="block font-label-md mb-2">Rol Principal</label>
+<select class="w-full sketch-border-thin p-2 font-body-md focus:outline-none bg-surface-container-lowest">
+<option>Administrador</option>
+<option>Editor</option>
+<option>Lector</option>
+</select>
+</div>
+</div>
+<!-- Permissions Table (Inside Drawer) -->
+<div>
+<label class="block font-label-md mb-2">Permisos Específicos</label>
+<div class="sketch-border-thin overflow-hidden">
+<table class="w-full text-xs">
+<thead class="bg-surface-container">
+<tr class="border-b border-primary">
+<th class="p-2 text-left">Módulo</th>
+<th class="p-2 text-center">R</th>
+<th class="p-2 text-center">W</th>
+<th class="p-2 text-center">D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-primary">
+<td class="p-2">Finanzas</td>
+<td class="p-2 text-center">X</td>
+<td class="p-2 text-center">-</td>
+<td class="p-2 text-center">-</td>
+</tr>
+<tr class="border-b border-primary">
+<td class="p-2">Recursos Humanos</td>
+<td class="p-2 text-center">X</td>
+<td class="p-2 text-center">X</td>
+<td class="p-2 text-center">-</td>
+</tr>
+<tr>
+<td class="p-2">Inventario</td>
+<td class="p-2 text-center">X</td>
+<td class="p-2 text-center">X</td>
+<td class="p-2 text-center">X</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="p-6 border-t-2 border-primary bg-surface-container-low">
+<button class="w-full sketch-border bg-[#2196F3] text-white py-3 font-label-md hover:brightness-90 transition-all active:scale-95 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            Guardar Cambios
+        </button>
+</div>
+</div>
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="fixed inset-0 bg-black/50 diagonal-hash hidden z-[60] flex items-center justify-center" id="modalOverlay">
+<div class="bg-surface sketch-border w-full max-w-md p-8 relative sketch-shadow">
+<h3 class="font-headline-md text-error mb-4">Confirmar Eliminación</h3>
+<p class="font-body-md mb-6">Esta acción borrará permanentemente al usuario. Por favor escribe <span class="font-bold">ELIMINAR-USUARIO</span> para confirmar.</p>
+<input class="w-full sketch-border-thin p-3 mb-6 font-body-md focus:outline-none" id="confirmInput" placeholder="Escribe aquí..." type="text"/>
+<div class="flex justify-end space-x-4">
+<button class="px-4 py-2 font-label-md hover:underline" onclick="closeModal()">Cancelar</button>
+<button class="sketch-border border-error text-error px-6 py-2 font-label-md opacity-50 cursor-not-allowed" disabled="" id="deleteBtn">
+                Confirmar Borrado
+            </button>
+</div>
+</div>
+</div>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('drawer');
+        const overlay = document.getElementById('drawerOverlay');
+        if (drawer.classList.contains('translate-x-full')) {
+            drawer.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+        } else {
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+    }
+
+    function openModal() {
+        document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').classList.add('hidden');
+        document.getElementById('confirmInput').value = '';
+        updateDeleteButton();
+    }
+
+    const confirmInput = document.getElementById('confirmInput');
+    const deleteBtn = document.getElementById('deleteBtn');
+
+    confirmInput.addEventListener('input', updateDeleteButton);
+
+    function updateDeleteButton() {
+        if (confirmInput.value === 'ELIMINAR-USUARIO') {
+            deleteBtn.disabled = false;
+            deleteBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            deleteBtn.classList.add('bg-error', 'text-on-error');
+        } else {
+            deleteBtn.disabled = true;
+            deleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            deleteBtn.classList.remove('bg-error', 'text-on-error');
+        }
+    }
+</script>
+</body></html>

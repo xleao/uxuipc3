@@ -1,0 +1,424 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EnterpriseCore - Onboarding de Empleado</title>
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "primary": "#0b0c0c",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#232221",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#c9c6c4",
+                        "surface-tint": "#5f5e5e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#1c1b1a",
+                        "tertiary-fixed": "#e6e2e0",
+                        "inverse-surface": "#2f3131",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-low": "#f3f3f3",
+                        "secondary": "#5e5e5e",
+                        "on-secondary-container": "#646464",
+                        "tertiary": "#0c0c0b",
+                        "secondary-fixed": "#e3e2e2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#8c8987",
+                        "on-primary-fixed-variant": "#474746",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#e3e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-dim": "#dadada",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-primary-container": "#8a8989",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#222222",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed": "#e5e2e1",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "headline-lg-mobile": ["Bricolage Grotesque"],
+                        "label-sm": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sketch-border-1 {
+            border: 1.5px solid black;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .sketch-border-2 {
+            border: 2px solid black;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .sketch-button-active:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .hand-drawn-bg {
+            background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+        }
+        .sticky-note {
+            background-color: #fef9c3;
+            transform: rotate(-1deg);
+        }
+        .progress-fill {
+            background-size: 20px 20px;
+            background-image: linear-gradient(45deg, #0b0c0c 25%, transparent 25%, transparent 50%, #0b0c0c 50%, #0b0c0c 75%, transparent 75%, transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen hand-drawn-bg"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface border-r-2 border-primary z-[60] flex flex-col hidden lg:flex">
+    <div class="p-6 border-b-2 border-primary">
+        <div class="font-headline-md font-bold text-primary">EnterpriseCore</div>
+    </div>
+    <nav class="flex-1 p-4 flex flex-col gap-2"><a href="#" class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-label-md text-label-md font-medium">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">confirmation_number</span>
+            <span class="font-label-md text-label-md font-medium">Tickets</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 p-3 bg-primary text-on-primary sketch-border-1">
+            <span class="material-symbols-outlined">group</span>
+            <span class="font-label-md text-label-md font-medium">Users</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span class="font-label-md text-label-md font-medium">Purchases</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="font-label-md text-label-md font-medium">Projects</span>
+        </a></nav>
+    <div class="p-4 border-t-2 border-primary mt-auto">
+        <div class="flex items-center gap-3 p-2">
+            <div class="w-10 h-10 border-2 border-primary overflow-hidden">
+                <img alt="Karina RRHH" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB59SIpimYXE3GjK2z0OPNGZiPG1n-Mtp5UF3uUCvgEKt5ZTbyHSQb4rl0dgjOWSvzIPE_0SQ4SqLjN1q7sglqzbli38Tb9x8kNu0tveD4QGi4e_1zJzawuoMt5LUiKho5l0yoW_FMeg6WD6M0-hBY-Lvv-HibMMSOY4dVKDT1Z5UfV2BvrzYjCt_Btp9DEKpVTWETrFw8tBUhwzzf414RNwHVMzjYCWJM2GU05laQk9piMTFa9nQKU2ADSSK0L_GIOYE2BtzAZgLM">
+            </div>
+            <div class="flex flex-col">
+                <span class="text-label-md font-bold">Karina Silva</span>
+                <span class="text-label-sm text-secondary">Admin RRHH</span>
+            </div>
+        </div>
+    </div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="bg-surface w-full h-16 border-b-2 border-primary flex justify-between items-center px-margin-desktop shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-50 sticky top-0 lg:pl-[280px]">
+<div class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</div>
+<div class="hidden md:flex gap-gutter items-center">
+<button class="text-secondary hover:bg-surface-container-low px-4 py-2 transition-colors transition-transform active:scale-95">Dashboard</button>
+<button class="text-primary border-b-2 border-primary px-4 py-2 transition-colors">Onboarding</button>
+<button class="text-secondary hover:bg-surface-container-low px-4 py-2 transition-colors transition-transform active:scale-95">Tickets</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container transition-colors p-2">notifications</div>
+<div class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container transition-colors p-2">settings</div>
+<div class="w-10 h-10 border-2 border-primary overflow-hidden">
+<img alt="Karina RRHH" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB59SIpimYXE3GjK2z0OPNGZiPG1n-Mtp5UF3uUCvgEKt5ZTbyHSQb4rl0dgjOWSvzIPE_0SQ4SqLjN1q7sglqzbli38Tb9x8kNu0tveD4QGi4e_1zJzawuoMt5LUiKho5l0yoW_FMeg6WD6M0-hBY-Lvv-HibMMSOY4dVKDT1Z5UfV2BvrzYjCt_Btp9DEKpVTWETrFw8tBUhwzzf414RNwHVMzjYCWJM2GU05laQk9piMTFa9nQKU2ADSSK0L_GIOYE2BtzAZgLM">
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto p-margin-mobile md:p-margin-desktop flex flex-col gap-8 lg:ml-64">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg">Onboarding de nuevo empleado (RRHH)</h1>
+<p class="text-secondary mt-2">Proceso de incorporación digital • Reemplaza fichas en papel y locker con llave</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md px-3 py-1 sketch-border-1">Prioridad: Alta</span>
+</div>
+</section>
+<!-- Progress Section -->
+<section class="sketch-border-1 bg-surface p-6 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md">Estado del proceso: 3 de 7 pasos completados</span>
+<span class="font-label-md text-label-md">42% Finalizado</span>
+</div>
+<div class="w-full h-8 bg-surface-container-highest border-2 border-primary relative overflow-hidden">
+<div class="h-full bg-primary-fixed-dim border-r-2 border-primary" style="width: 42.8%;"></div>
+</div>
+</section>
+<!-- Main Dashboard Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Form & Checklist (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Employee Info Form -->
+<article class="sketch-border-2 bg-surface p-8 relative">
+<div class="absolute -top-4 -left-2 bg-primary text-on-primary px-4 py-1 font-label-md sketch-border-1">FORMULARIO DE FICHA</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4" id="onboardingForm">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md">Nombre Completo *</label>
+<input class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none" placeholder="Ej. Juan Pérez" required="" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md">DNI / ID Fiscal *</label>
+<input class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none" placeholder="12345678X" required="" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md">Cargo / Puesto *</label>
+<input class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none" placeholder="Diseñador UI" required="" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md">Área / Departamento *</label>
+<select class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none">
+<option>Recursos Humanos</option>
+<option>Producto</option>
+<option>Ingeniería</option>
+<option>Ventas</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md">Fecha de Ingreso *</label>
+<input class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none" required="" type="date">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md">Correo Personal *</label>
+<input class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none" placeholder="juan@email.com" required="" type="email">
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="font-label-md text-label-md">Teléfono de Contacto</label>
+<input class="sketch-border-1 p-3 font-body-md focus:ring-0 focus:border-primary outline-none" placeholder="+34 600 000 000" type="tel">
+</div>
+</form>
+</article>
+<!-- Access Section -->
+<article class="sketch-border-1 bg-surface-container-low p-8 relative">
+<div class="absolute -top-4 left-4 bg-tertiary text-on-tertiary px-4 py-1 font-label-md sketch-border-1">ACCESOS A CREAR</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="w-6 h-6 sketch-border-1 bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+</div>
+<span class="font-body-md">Correo Corp.</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="w-6 h-6 sketch-border-1 bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+</div>
+<span class="font-body-md">Plataforma</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="w-6 h-6 sketch-border-1 bg-white flex items-center justify-center"></div>
+<span class="font-body-md">Slack</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="w-6 h-6 sketch-border-1 bg-white flex items-center justify-center"></div>
+<span class="font-body-md">Jira</span>
+</label>
+</div>
+</article>
+<!-- Checklist -->
+<article class="sketch-border-1 bg-white p-8">
+<h3 class="font-headline-md text-headline-md mb-6 underline decoration-wavy decoration-primary">Checklist de Onboarding</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest border-b-2 border-primary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-label-md">Entrega de equipo (Laptop)</p>
+<p class="text-secondary text-label-sm">Responsable: IT Service Desk</p>
+</div>
+</div>
+<span class="text-label-sm px-2 py-1 bg-green-100 sketch-border-1">Completado</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest border-b-2 border-primary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">circle</span>
+<div>
+<p class="font-label-md">Inducción de Cultura</p>
+<p class="text-secondary text-label-sm">Responsable: Karina (RRHH)</p>
+</div>
+</div>
+<span class="text-label-sm px-2 py-1 bg-yellow-100 sketch-border-1">Pendiente</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest border-b-2 border-primary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">circle</span>
+<div>
+<p class="font-label-md">Asignación de Accesos</p>
+<p class="text-secondary text-label-sm">Responsable: SysAdmin</p>
+</div>
+</div>
+<span class="text-label-sm px-2 py-1 bg-yellow-100 sketch-border-1">Pendiente</span>
+</div>
+</div>
+</article>
+<div class="hidden sketch-border-2 bg-error-container text-on-error-container p-4 flex items-center gap-4 animate-bounce" id="error-alert">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-md">Error: Hay campos obligatorios sin completar. Por favor, revisa el formulario.</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-6 sketch-border-2 sketch-button-active font-headline-md uppercase tracking-widest transition-transform flex items-center justify-center gap-4" onclick="handleSubmit()">
+<span class="material-symbols-outlined">send</span>
+                    Enviar credenciales automáticamente
+                </button>
+</div>
+<!-- Right Column: Meta & Help (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Project Context -->
+<article class="sketch-border-1 bg-surface p-6">
+<h3 class="font-label-md text-label-md uppercase text-secondary mb-4">Contexto del Proyecto</h3>
+<div class="sketch-border-1 bg-surface-container p-4 text-body-md italic leading-relaxed">
+                        "El practicante llegó el lunes sin usuario ni correo hasta el miércoles. La ficha de Karina de RRHH estaba en papel en un locker. Karina estaba de vacaciones y nadie sabía donde estaba la llave. Esta pantalla digitaliza todo el proceso: la ficha se llena una semana antes y el sistema genera los accesos automáticamente para el día de ingreso."
+                    </div>
+</article>
+<!-- Users & Problems -->
+<div class="flex flex-col gap-6 p-6 sketch-border-1 bg-surface">
+<div>
+<h4 class="font-label-md text-label-md uppercase text-secondary mb-2">Usuarios que la usan</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest sketch-border-1 font-label-sm">Karina (RRHH)</span>
+<span class="px-3 py-1 bg-surface-container-highest sketch-border-1 font-label-sm">Nuevo empleado</span>
+<span class="px-3 py-1 bg-surface-container-highest sketch-border-1 font-label-sm">Jefe de área</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md uppercase text-secondary mb-2">Problemas que resuelve</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-outline-variant sketch-border-1 font-label-sm">Fichas en papel</span>
+<span class="px-3 py-1 bg-outline-variant sketch-border-1 font-label-sm">2 días sin acceso</span>
+<span class="px-3 py-1 bg-outline-variant sketch-border-1 font-label-sm">Locker con llave</span>
+<span class="px-3 py-1 bg-outline-variant sketch-border-1 font-label-sm">Accesos manuales</span>
+</div>
+</div>
+</div>
+<!-- Sticky Note Annotation -->
+<div class="sticky-note p-6 sketch-border-1 shadow-lg">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<span class="font-bold">NOTA DE DISEÑO</span>
+</div>
+<p class="text-sm font-label-md">Asegurar que el botón de "Enviar Credenciales" esté bloqueado hasta que los accesos en el sistema central estén confirmados como "Disponibles".</p>
+</div>
+<!-- Placeholders / Visual aids -->
+<div class="sketch-border-1 h-48 bg-surface-container flex items-center justify-center relative">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<svg class="sketchy-line" height="100%" width="100%">
+<line stroke="black" stroke-width="1" x1="0" x2="100%" y1="0" y2="100%"></line>
+<line stroke="black" stroke-width="1" x1="100%" x2="0" y1="0" y2="100%"></line>
+</svg>
+</div>
+<span class="font-label-md text-secondary">Imagen: Flujo de Aprobaciones</span>
+<img class="hidden" data-alt="A hand-drawn flowchart diagram showing a corporate onboarding approval process with multiple nodes and connector lines. The style is minimalist sketch, using only black ink on a light gray paper-textured background. Each node represents a stakeholder like HR, Manager, and IT, connected by loose, wobbly lines that suggest a work-in-progress digital wireframe. The atmosphere is professional yet approachable, fitting for a modern enterprise internal tool project.">
+</div>
+</div>
+</div>
+</main>
+<!-- Success Toast (Hidden) -->
+<div class="fixed bottom-10 right-10 hidden sketch-border-2 bg-primary text-on-primary p-6 z-[100] transform transition-all translate-y-20" id="success-toast">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-green-400">check_circle</span>
+<div>
+<p class="font-bold">¡Credenciales enviadas!</p>
+<p class="text-sm">El empleado recibirá sus accesos en su correo personal.</p>
+</div>
+</div>
+</div>
+<script>
+        function handleSubmit() {
+            const form = document.getElementById('onboardingForm');
+            const errorAlert = document.getElementById('error-alert');
+            const successToast = document.getElementById('success-toast');
+
+            if (!form.checkValidity()) {
+                errorAlert.classList.remove('hidden');
+                setTimeout(() => {
+                    errorAlert.classList.add('hidden');
+                }, 5000);
+            } else {
+                errorAlert.classList.add('hidden');
+                successToast.classList.remove('hidden', 'translate-y-20');
+                
+                // Micro-interaction: button shake
+                document.querySelector('button[onclick="handleSubmit()"]').classList.add('animate-ping');
+                setTimeout(() => {
+                    document.querySelector('button[onclick="handleSubmit()"]').classList.remove('animate-ping');
+                }, 400);
+
+                setTimeout(() => {
+                    successToast.classList.add('translate-y-20');
+                    setTimeout(() => successToast.classList.add('hidden'), 500);
+                }, 3000);
+            }
+        }
+
+        // Simulating some interactivity on checkboxes
+        document.querySelectorAll('label.cursor-pointer').forEach(label => {
+            label.addEventListener('click', function() {
+                const checkContainer = this.querySelector('div');
+                if (checkContainer.innerHTML === '') {
+                    checkContainer.innerHTML = '<span class="material-symbols-outlined text-primary text-lg">check</span>';
+                } else {
+                    checkContainer.innerHTML = '';
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

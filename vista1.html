@@ -1,0 +1,450 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EnterpriseCore - Panel de Control</title>
+<script src="auth.js"></script>
+<script src="pdf_generator.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .sketch-border-sm {
+            border: 1.5px solid #0b0c0c;
+            border-radius: 4px;
+            box-shadow: 2px 2px 0px 0px #0b0c0c;
+        }
+        .sketch-border-md {
+            border: 2px solid #0b0c0c;
+            border-radius: 4px;
+            box-shadow: 4px 4px 0px 0px #0b0c0c;
+        }
+        .sketch-border-lg {
+            border: 3px solid #0b0c0c;
+            border-radius: 6px;
+            box-shadow: 6px 6px 0px 0px #0b0c0c;
+        }
+        .wobbly-line {
+            border-bottom: 2px solid #0b0c0c;
+            transform: rotate(-0.5deg);
+        }
+        .diagonal-hash {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 11px);
+        }
+        .btn-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0b0c0c;
+        }
+        .sticky-note {
+            background-color: #fef9c3;
+            border: 1px solid #0b0c0c;
+            box-shadow: 3px 3px 0px 0px rgba(0,0,0,0.1);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "inverse-surface": "#2f3131",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#232221",
+                    "outline": "#747878",
+                    "on-surface": "#1a1c1c",
+                    "on-primary-fixed-variant": "#474746",
+                    "on-primary-container": "#8a8989",
+                    "surface-dim": "#dadada",
+                    "on-secondary-fixed-variant": "#464747",
+                    "surface-tint": "#5f5e5e",
+                    "primary-container": "#222222",
+                    "on-tertiary-fixed-variant": "#484645",
+                    "on-tertiary-fixed": "#1c1b1a",
+                    "on-primary-fixed": "#1b1c1c",
+                    "surface-container-high": "#e8e8e8",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-bright": "#f9f9f9",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-container": "#8c8987",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#e3e2e2",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary": "#0c0c0b",
+                    "on-background": "#1a1c1c",
+                    "primary": "#0b0c0c",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "surface-variant": "#e2e2e2",
+                    "secondary-container": "#e3e2e2",
+                    "on-secondary-container": "#646464",
+                    "secondary": "#5e5e5e",
+                    "on-surface-variant": "#444748",
+                    "tertiary-fixed": "#e6e2e0",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#e5e2e1",
+                    "background": "#f9f9f9",
+                    "tertiary-fixed-dim": "#c9c6c4",
+                    "surface": "#f9f9f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Bricolage Grotesque"],
+                    "headline-lg": ["Bricolage Grotesque"],
+                    "body-lg": ["Bricolage Grotesque"],
+                    "headline-lg-mobile": ["Bricolage Grotesque"],
+                    "body-md": ["Bricolage Grotesque"],
+                    "label-sm": ["Bricolage Grotesque"],
+                    "label-md": ["Bricolage Grotesque"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface w-full h-16 border-b-2 border-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-margin-desktop sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">EnterpriseCore</h1>
+<nav class="hidden md:flex items-center gap-6 ml-8">
+<a class="text-primary border-b-2 border-primary font-label-md transition-colors hover:bg-surface-container" href="#">Panel de Control</a>
+<a class="text-secondary font-label-md transition-colors hover:bg-surface-container" href="#">Tickets</a>
+<a class="text-secondary font-label-md transition-colors hover:bg-surface-container" href="#">Usuarios</a>
+</nav>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="relative hidden sm:block">
+<input class="sketch-border-sm py-1 px-4 bg-transparent focus:ring-0 focus:outline-none placeholder:italic" placeholder="Buscar..." type="text">
+<span class="material-symbols-outlined absolute right-2 top-1 text-primary">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high p-1 rounded-sm transition-colors">notifications</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high p-1 rounded-sm transition-colors">help</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high p-1 rounded-sm transition-colors">settings</button>
+<div class="w-8 h-8 sketch-border-sm bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar de usuario" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBksQbLYzzBFFRzqlkdAOten8I9P6gToiw232s007A9zzQDN4c0mSmdTNUh4JVZRLfijdJQyZPHeoLOIu-wdIlpQ4yu7BfWcBBum9Z_mCFeGINAVsrmmoHkptTl4y2SAF7TbvthlN1SynSstrDyg7ynYsbDQRDkwuYap_jYSbL6GgEwW3Ec2zgc7BiJLFwA-XduDnsiq0a5U5CydwhMW5PC-4UnQ0l06xF1X0XHxOx7-fYi5N5I_Ced9xGiMuMUSm714RYG-R56TB4">
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-4rem)] w-64 border-r-2 border-primary bg-surface sticky top-16">
+<div class="p-6 border-b-2 border-primary">
+<h2 class="font-headline-md text-headline-md text-primary">Herramientas Internas</h2>
+<p class="font-label-sm text-secondary">Consola de Administración</p>
+</div>
+<nav class="flex-1 overflow-y-auto py-4">
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container border-2 border-primary m-2 p-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Panel de Control</span>
+</a>
+<a class="flex items-center gap-4 text-secondary p-4 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-md">Tickets</span>
+</a>
+<a class="flex items-center gap-4 text-secondary p-4 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md">Usuarios</span>
+</a>
+<a class="flex items-center gap-4 text-secondary p-4 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-md">Compras</span>
+</a>
+<a class="flex items-center gap-4 text-secondary p-4 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">view_kanban</span>
+<span class="font-label-md">Proyectos</span>
+</a>
+</nav>
+<div class="p-4 border-t-2 border-primary">
+<button class="flex items-center gap-4 text-secondary hover:text-error w-full p-2 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop overflow-x-hidden">
+<!-- Alert Banner -->
+<div class="sketch-border-md bg-error-container text-on-error-container p-4 mb-8 flex items-center justify-between" id="api-alert">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">report_problem</span>
+<span class="font-bold">ALERTA CRÍTICA:</span>
+<span class="">La puerta de enlace API está fallando intermitentemente (503 Servicio No Disponible). Equipo de infraestructura notificado.</span>
+</div>
+<button class="material-symbols-outlined hover:scale-110 transition-transform" onclick="document.getElementById('api-alert').remove()">close</button>
+</div>
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-primary">Tablero Principal</h2>
+<div class="w-24 h-1 bg-primary mt-1" style="transform: rotate(0.2deg);"></div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-10">
+<!-- KPI Card 1 -->
+<div class="sketch-border-md p-6 bg-surface-container-lowest flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md text-secondary">Ingresos Mensuales</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">$42,500.00</h3>
+</div>
+<p class="font-label-sm text-secondary mt-4 italic border-t border-dashed border-outline pt-2">Actualizado: hace 12 min</p>
+</div>
+<!-- KPI Card 2 -->
+<div class="sketch-border-md p-6 bg-surface-container-lowest flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md text-secondary">Tickets Abiertos</p>
+<span class="material-symbols-outlined text-error">confirmation_number</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">127</h3>
+</div>
+<p class="font-label-sm text-secondary mt-4 italic border-t border-dashed border-outline pt-2">Actualizado: justo ahora</p>
+</div>
+<!-- KPI Card 3 -->
+<div class="sketch-border-md p-6 bg-surface-container-lowest flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md text-secondary">Proyectos Activos</p>
+<span class="material-symbols-outlined text-primary">assignment</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">14</h3>
+</div>
+<p class="font-label-sm text-secondary mt-4 italic border-t border-dashed border-outline pt-2">Actualizado: hace 2 horas</p>
+</div>
+<!-- KPI Card 4 -->
+<div class="sketch-border-md p-6 bg-surface-container-lowest flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md text-secondary">Clientes Nuevos</p>
+<span class="material-symbols-outlined text-primary">person_add</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">28</h3>
+</div>
+<p class="font-label-sm text-secondary mt-4 italic border-t border-dashed border-outline pt-2">Actualizado: hace 1 día</p>
+</div>
+</div>
+<!-- Dashboard Body Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Income Graph Section (Left/Center) -->
+<div class="lg:col-span-2 space-y-gutter">
+<div class="sketch-border-md p-6 bg-surface">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md text-primary">Resumen de Ingresos (Últimos 7 Días)</h4>
+<div class="flex gap-2">
+<button class="sketch-border-sm px-2 py-1 text-label-sm btn-press bg-surface-container-high">Semanal</button>
+<button class="sketch-border-sm px-2 py-1 text-label-sm btn-press">Mensual</button>
+</div>
+</div>
+<!-- Placeholder Graph -->
+<div class="relative w-full aspect-video border-2 border-dashed border-primary flex items-end p-4 diagonal-hash overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<span class="font-bold text-4xl transform -rotate-12">MARCADOR_VIS_DATOS</span>
+</div>
+<!-- Sketchy Bars -->
+<div class="flex items-end gap-4 w-full h-full relative z-10">
+<div class="w-full bg-primary-container h-[40%] sketch-border-sm" style="transform: rotate(-0.4deg);"></div>
+<div class="w-full bg-primary-container h-[65%] sketch-border-sm" style="transform: rotate(0.6deg);"></div>
+<div class="w-full bg-primary-container h-[55%] sketch-border-sm" style="transform: rotate(-0.5deg);"></div>
+<div class="w-full bg-primary-container h-[85%] sketch-border-sm" style="transform: rotate(-0.1deg);"></div>
+<div class="w-full bg-primary h-[95%] sketch-border-sm relative" style="transform: rotate(-0.9deg);">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface sketch-border-sm px-2 py-1 text-label-sm">$9.4k</div>
+</div>
+<div class="w-full bg-primary-container h-[70%] sketch-border-sm" style="transform: rotate(0.6deg);"></div>
+<div class="w-full bg-primary-container h-[45%] sketch-border-sm" style="transform: rotate(0.3deg);"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 font-label-sm text-secondary italic">
+<span class="">Lun</span><span class="">Mar</span><span class="">Mié</span><span class="">Jue</span><span class="">Vie</span><span class="">Sáb</span><span class="">Dom</span>
+</div>
+</div>
+<!-- Quick Access -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<button class="sketch-border-md p-4 bg-surface hover:bg-surface-container-low transition-colors flex flex-col items-center gap-2 btn-press">
+<span class="material-symbols-outlined text-2xl">add_circle</span>
+<span class="font-label-md">Nuevo Proyecto</span>
+</button>
+<button class="sketch-border-md p-4 bg-surface hover:bg-surface-container-low transition-colors flex flex-col items-center gap-2 btn-press">
+<span class="material-symbols-outlined text-2xl">mail</span>
+<span class="font-label-md">Enviar Factura</span>
+</button>
+<button class="sketch-border-md p-4 bg-surface hover:bg-surface-container-low transition-colors flex flex-col items-center gap-2 btn-press">
+<span class="material-symbols-outlined text-2xl">group_add</span>
+<span class="font-label-md">Invitar Usuario</span>
+</button>
+<button class="sketch-border-md p-4 bg-surface hover:bg-surface-container-low transition-colors flex flex-col items-center gap-2 btn-press">
+<span class="material-symbols-outlined text-2xl">analytics</span>
+<span class="font-label-md">Reporte Completo</span>
+</button>
+</div>
+</div>
+<!-- Alerts & Activity (Right) -->
+<div class="lg:col-span-1 space-y-gutter">
+<!-- System Alerts Panel -->
+<div class="sketch-border-lg p-6 bg-surface-container relative">
+<div class="absolute -top-4 -right-2 transform rotate-3 sticky-note p-2 text-label-sm max-w-[120px]">
+                            Revisar logs del servidor para NODE_7
+                        </div>
+<h4 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">warning</span> Alertas del Sistema
+                        </h4>
+<div class="space-y-4">
+<div class="flex gap-3 border-l-4 border-error pl-3 py-1">
+<div class="flex-1">
+<p class="font-label-md font-bold">Cluster de Servidores #4</p>
+<p class="text-label-sm text-secondary">Uso de CPU alto detectado (98%).</p>
+</div>
+<span class="text-label-sm text-error font-bold">CRÍTICO</span>
+</div>
+<div class="flex gap-3 border-l-4 border-primary pl-3 py-1">
+<div class="flex-1">
+<p class="font-label-md font-bold">Tickets sin Asignar</p>
+<p class="text-label-sm text-secondary">15 tickets pendientes de triaje.</p>
+</div>
+<span class="text-label-sm text-secondary">MEDIO</span>
+</div>
+<div class="flex gap-3 border-l-4 border-outline pl-3 py-1 opacity-60">
+<div class="flex-1">
+<p class="font-label-md font-bold">Respaldos Completados</p>
+<p class="text-label-sm text-secondary">Instantánea diaria guardada a las 04:00.</p>
+</div>
+<span class="text-label-sm text-secondary">INFO</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="sketch-border-md p-6 bg-surface">
+<h4 class="font-headline-md text-headline-md text-primary mb-6">Actividad Reciente</h4>
+<div class="space-y-6 relative">
+<!-- Activity Timeline Line -->
+<div class="absolute left-4 top-0 bottom-0 w-0.5 border-l-2 border-dotted border-primary"></div>
+<!-- Activity Item 1 -->
+<div class="relative flex gap-6 pl-10">
+<div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-surface" style="transform: rotate(0.2deg);"></div>
+<div class="flex-1">
+<p class="font-label-md"><span class="font-bold">Alex Rivera</span> cerró el ticket <span class="underline">#8902</span></p>
+<p class="text-label-sm text-secondary italic">14:20 PM</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="relative flex gap-6 pl-10">
+<div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-surface" style="transform: rotate(-0.2deg);"></div>
+<div class="flex-1">
+<p class="font-label-md">Nuevo proyecto <span class="font-bold">"Migración a la Nube"</span> creado</p>
+<p class="text-label-sm text-secondary italic">12:15 PM</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="relative flex gap-6 pl-10">
+<div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-surface" style="transform: rotate(-0.4deg);"></div>
+<div class="flex-1">
+<p class="font-label-md">El <span class="font-bold">Sistema</span> escaló automáticamente el cluster de API</p>
+<p class="text-label-sm text-secondary italic">09:45 AM</p>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="relative flex gap-6 pl-10 opacity-50">
+<div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-surface" style="transform: rotate(-0.5deg);"></div>
+<div class="flex-1">
+<p class="font-label-md"><span class="font-bold">Jamie Doe</span> inició sesión desde Tokio, JP</p>
+<p class="text-label-sm text-secondary italic">Ayer</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border-t border-dashed border-primary font-label-md hover:bg-surface-container transition-colors">Ver Toda la Actividad</button>
+</div>
+</div>
+</div>
+<!-- Footer Annotations -->
+<div class="mt-12 flex flex-wrap gap-8 justify-center">
+<div class="sticky-note p-4 w-64 transform -rotate-1">
+<p class="font-label-md font-bold mb-2 underline">NOTA DE DISEÑO:</p>
+<p class="text-label-sm italic">El gráfico de "Resumen de Ingresos" debería permitir el filtrado dinámico por región en la próxima iteración. Mantener el estilo boceto para enfatizar que aún está en fase de pruebas.</p>
+</div>
+<div class="sticky-note p-4 w-64 transform rotate-2">
+<p class="font-label-md font-bold mb-2 underline">POR HACER:</p>
+<ul class="text-label-sm space-y-1">
+<li class="">[ ] Vincular tickets a vista de detalle</li>
+<li class="">[ ] Añadir interruptor de modo oscuro</li>
+<li class="">[ ] Mapear estado de API a datos reales</li>
+</ul>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Bar -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface border-t-2 border-primary flex justify-around items-center z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-sm">Inicio</span>
+</button>
+<button class="flex flex-col items-center text-secondary">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px] font-label-sm">Tickets</span>
+</button>
+<button class="flex flex-col items-center text-secondary">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-label-sm">Usuarios</span>
+</button>
+<button class="flex flex-col items-center text-secondary">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-label-sm">Config.</span>
+</button>
+</div>
+<script>
+        // Simple micro-interaction for the sketchy feel
+        document.querySelectorAll('.sketch-border-md, .sketch-border-sm, .sketch-border-lg').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translate(-1px, -1px)';
+                const currentShadow = card.style.boxShadow || getComputedStyle(card).boxShadow;
+                if (currentShadow.includes('4px')) card.style.boxShadow = '6px 6px 0px 0px #0b0c0c';
+                if (currentShadow.includes('2px')) card.style.boxShadow = '3px 3px 0px 0px #0b0c0c';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translate(0px, 0px)';
+                const currentShadow = card.style.boxShadow || getComputedStyle(card).boxShadow;
+                if (currentShadow.includes('6px')) card.style.boxShadow = '4px 4px 0px 0px #0b0c0c';
+                if (currentShadow.includes('3px')) card.style.boxShadow = '2px 2px 0px 0px #0b0c0c';
+            });
+        });
+
+        // Simulating some "hand-drawn" variance
+        const bars = document.querySelectorAll('.bg-primary-container, .bg-primary');
+        bars.forEach(bar => {
+            const rotation = (Math.random() * 2 - 1).toFixed(1);
+            bar.style.transform = `rotate(${rotation}deg)`;
+        });
+    </script>
+
+
+</body></html>
